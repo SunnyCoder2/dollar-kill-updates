@@ -1,4 +1,4 @@
-﻿/** 美元杀手动增量更新。只信任内置公钥签发的固定仓库版本。 */
+/** 美元杀手动增量更新。只信任内置公钥签发的固定仓库版本。 */
 const repo = "SunnyCoder2/dollar-kill-updates";
 const pub = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEajv3bZgQwnrzpiUwaVi0EutlhjTMHLjizYryjOLL0d3+6GNBLmePTwYtn4Z8wag0JZ6yFEE2vQIplsy1NghgYw==";
 const root = "extension/美元杀/";
@@ -55,7 +55,7 @@ async function download(ref, path, max, verify) {
             const res = await fetch(url, {signal:ctrl.signal, credentials:"omit", cache:"no-store",
                 headers: url.includes("api.github.com/") ? {Accept:"application/vnd.github.raw+json"} : {}});
             if (!res.ok) throw Error("HTTP " + res.status);
-            if (Number(res.headers.get("content-length")) > max) throw Error("文件过大");
+            // Content-Length 是传输长度，短文件经 gzip 压缩后可能反而更大。
             const data = new Uint8Array(await res.arrayBuffer());
             if (data.length > max) throw Error("文件过大");
             return await verify(data);
