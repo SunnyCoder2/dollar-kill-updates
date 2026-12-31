@@ -222,15 +222,57 @@ export function createSocialPhone(options) {
         section("未结识", strangers);
     }
 
-    function renderRelease(post, parent, pinned) {
-        const card = el("div", "hp-post hp-release", parent);
-        el("div", "hp-avatar hp-release-logo", card, "$");
-        const main = el("div", "hp-post-main", card);
-        const head = el("div", "hp-release-head", main);
-        el("b", "hp-post-name", head, "美元杀开发组");
-        if (pinned) el("span", "hp-release-pin", head, "置顶");
+    // 保留朋友圈原节点，返回时不用重新加载动态或重置滚动位置。
+    let closeDeveloperFeed = null;
+    function openDeveloperFeed(origin) {
+        if (closeDeveloperFeed || state.chat) return;
+        const view = el("div", "hp-view hp-dev-feed", screen);
+        const bar = el("div", "hp-chatbar", view);
+        const back = button("hp-back", bar, "", () => closeDeveloperFeed?.());
+        back.appendChild(icon("back"));
+        back.setAttribute("aria-label", "返回朋友圈");
+        el("div", "hp-avatar hp-release-logo is-small", bar, "$");
+        const title = el("div", "hp-chat-title", bar);
+        el("b", "", title, "美元杀开发组");
+        el("span", "", title, "全部朋友圈 · " + releasePosts.length + " 条");
+        const body = el("div", "hp-body", view);
+        body.tabIndex = 0;
+        for (const post of releasePosts) {
+            const entry = el("div", "hp-dev-entry", body);
+            el("div", "hp-dev-date", entry, post.date);
+            renderReleaseText(entry, post);
+        }
+        home.style.visibility = "hidden";
+        closeDeveloperFeed = () => {
+            view.remove();
+            home.style.visibility = "";
+            closeDeveloperFeed = null;
+            origin.focus({preventScroll: true});
+        };
+        view.addEventListener("keydown", event => {
+            if (event.key !== "Escape") return;
+            event.stopPropagation();
+            closeDeveloperFeed?.();
+        });
+        back.focus({preventScroll: true});
+    }
+
+    function renderReleaseText(main, post) {
         el("div", "hp-release-title", main, "新版本更新 · v" + post.version);
         el("div", "hp-post-text", main, post.text);
+    }
+
+    function renderRelease(post, parent, pinned) {
+        const card = el("div", "hp-post hp-release", parent);
+        const face = button("hp-avatar hp-release-logo", card, "$", () => openDeveloperFeed(face));
+        face.title = "查看美元杀开发组的全部朋友圈";
+        face.setAttribute("aria-label", face.title);
+        const main = el("div", "hp-post-main", card);
+        const head = el("div", "hp-release-head", main);
+        const author = button("hp-post-name", head, "美元杀开发组", () => openDeveloperFeed(author));
+        author.title = face.title;
+        if (pinned) el("span", "hp-release-pin", head, "置顶");
+        renderReleaseText(main, post);
         el("div", "hp-post-foot", main, post.date);
     }
 
@@ -289,6 +331,7 @@ export function createSocialPhone(options) {
         const account = find(id);
         if (!account) return;
         try { manager.markRead(id); } catch (error) { }
+        closeDeveloperFeed?.();
         const switching = state.chat !== id;
         state.chat = id;
         state.focus = id;
@@ -417,7 +460,7 @@ export function createSocialPhone(options) {
     function refresh() {
         if (!root.isConnected) return;
         statusTime.textContent = clock(Date.now());
-        renderHome();
+        if (!closeDeveloperFeed) renderHome();
         if (state.chat) renderChat(false);
         renderSide();
     }
