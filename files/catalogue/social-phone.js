@@ -1,3 +1,5 @@
+import { releasePosts } from "./release-posts.js";
+
 // 美元杀 · 社交（手机界面）
 //
 // 一部手机：消息 / 通讯录 / 朋友圈 三个标签，点开联系人在手机里进入聊天；
@@ -172,7 +174,7 @@ export function createSocialPhone(options) {
             el("div", "hp-empty", homeBody, "正在加载…");
             return;
         }
-        if (!list.length) {
+        if (!list.length && state.tab !== "moments") {
             el("div", "hp-empty", homeBody, "暂无社交账号");
             return;
         }
@@ -220,15 +222,40 @@ export function createSocialPhone(options) {
         section("未结识", strangers);
     }
 
+    function renderRelease(post, parent, pinned) {
+        const card = el("div", "hp-post hp-release", parent);
+        el("div", "hp-avatar hp-release-logo", card, "$");
+        const main = el("div", "hp-post-main", card);
+        const head = el("div", "hp-release-head", main);
+        el("b", "hp-post-name", head, "美元杀开发组");
+        if (pinned) el("span", "hp-release-pin", head, "置顶");
+        el("div", "hp-release-title", main, "新版本更新 · v" + post.version);
+        el("div", "hp-post-text", main, post.text);
+        el("div", "hp-post-foot", main, post.date);
+    }
+
+    function renderReleases() {
+        if (!releasePosts.length) return;
+        renderRelease(releasePosts[0], homeBody, true);
+        if (releasePosts.length === 1) return;
+        const history = el("details", "hp-release-history", homeBody);
+        el("summary", "", history, "往期更新（" + (releasePosts.length - 1) + "）");
+        history.addEventListener("toggle", () => {
+            if (!history.open || history.children.length > 1) return;
+            for (const post of releasePosts.slice(1)) renderRelease(post, history, false);
+        });
+    }
+
     function renderMoments() {
         const cover = el("div", "hp-cover", homeBody);
         el("div", "hp-cover-art", cover);
         const me = el("div", "hp-cover-me", cover);
         el("b", "", me, options.selfName || "我");
         avatar(me, "self", "is-large");
+        renderReleases();
         let moments = [];
         try { moments = typeof manager.getMoments === "function" ? manager.getMoments() : []; } catch (error) { moments = []; }
-        if (!moments.length) {
+        if (!moments.length && !releasePosts.length) {
             el("div", "hp-empty", homeBody, "朋友圈暂时没有新动态");
             return;
         }
