@@ -1,0 +1,1947 @@
+/* 美元杀 · 功能面板（抽卡 / 商城 / 背包 / 任务 …）霓虹主题与全屏布局
+ *
+ * 配色基础层由 neon-recolor.js 从 extension.css 自动换色生成，这里是在其之上的手调样式：
+ * 全屏窗口、外框装饰、按钮与卡片质感。只覆盖外观，不改原面板逻辑。素材来源见 assets/CREDITS.md。 */
+
+@font-face {
+	font-family: "HK Kuaile";
+	src: url("assets/font/zcool-kuaile.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "HK Future";
+	src: url("assets/font/kenney-future.woff2") format("woff2");
+	font-display: swap;
+}
+
+/* 兑换弹窗、金额提示不一定挂在面板里，变量放在 body 上 */
+body.hk-neon {
+	--hk-pink: #ff4fc0;
+	--hk-cyan: #36e2ff;
+	--hk-gold: #ffd23f;
+	--hk-title: "HK Kuaile", "HK Future", Impact, "Microsoft YaHei", sans-serif;
+	--hk-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* ---------- 全屏：大窗口铺满整个画面（小确认框保持居中弹窗） ---------- */
+body.hk-neon :is(.haitu-gallery-overlay, .haitu-select-box-overlay, .haitu-draw-history-overlay, .haitu-stock-overlay,
+	.haitu-world-select-overlay, .haitu-skin-switch-overlay, .haitu-transform-overlay, .haitu-draw-result-overlay) {
+	padding: 0 !important;
+}
+body.hk-neon :is(.haitu-gallery-panel, .haitu-select-box-dialog, .haitu-draw-history-dialog, .haitu-stock-panel,
+	.haitu-world-select-panel, .haitu-skin-switch-panel, .haitu-transform-dialog, .haitu-draw-result-panel),
+body.hk-neon .haitu-gallery-overlay .haitu-skin-dialog {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+}
+body.hk-neon .haitu-gallery-overlay .haitu-skin-dialog-overlay { padding: 0 !important; }
+
+body.hk-neon .haitu-gallery-overlay {
+	--haitu-ink: #0b0320;
+	--haitu-panel: #120634;
+	--haitu-panel-soft: #1d0a48;
+	--haitu-walnut: #2a0b5c;
+	--haitu-walnut-light: #3d1680;
+	--haitu-gold: #ffd23f;
+	--haitu-gold-soft: rgba(255, 79, 192, .55);
+	--haitu-mint: #36e2ff;
+	--haitu-green: #7dff9c;
+	--haitu-text: #fff4ff;
+	--haitu-muted: #b9a9d9;
+	background:
+		url("assets/fx/halo-stars-pink.png") right -120px top -120px / 420px no-repeat,
+		url("assets/fx/halo-ring-cyan.png") left -110px bottom -110px / 360px no-repeat,
+		radial-gradient(ellipse at 50% 0%, rgba(125, 92, 255, .28), transparent 60%),
+		rgba(6, 1, 20, .9);
+	backdrop-filter: none;
+	font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+/* ---------- 外框 ---------- */
+body.hk-neon .haitu-gallery-panel {
+	border: 2px solid var(--hk-pink);
+	border-radius: 22px;
+	background:
+		radial-gradient(ellipse at 85% 0%, rgba(255, 79, 192, .16), transparent 55%),
+		radial-gradient(ellipse at 0% 100%, rgba(54, 226, 255, .14), transparent 50%),
+		#100430;
+	box-shadow:
+		0 0 0 4px rgba(10, 2, 28, .85),
+		0 0 34px rgba(255, 79, 192, .55),
+		0 0 80px rgba(54, 226, 255, .18),
+		0 28px 70px rgba(0, 0, 0, .7);
+}
+body.hk-neon .haitu-gallery-panel::before {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	z-index: 4;
+	pointer-events: none;
+	border: 22px solid transparent;
+	border-image: url("assets/frame/fret-gold.png") 32 / 22px stretch;
+	opacity: .75;
+}
+body.hk-neon .haitu-gallery-close {
+	border: 2px solid rgba(255, 79, 192, .85);
+	border-radius: 50%;
+	background: rgba(20, 6, 48, .85);
+	color: #fff;
+	box-shadow: 0 0 12px rgba(255, 79, 192, .6), inset 0 0 10px rgba(255, 79, 192, .3);
+	font: 28px/34px Arial, sans-serif;
+	z-index: 5;
+}
+body.hk-neon .haitu-gallery-close:hover,
+body.hk-neon .haitu-gallery-close:focus-visible {
+	border-color: var(--hk-cyan);
+	background: rgba(20, 6, 48, .95);
+	box-shadow: 0 0 18px rgba(54, 226, 255, .85);
+}
+
+/* ---------- 侧栏 ---------- */
+body.hk-neon .haitu-gallery-sidebar {
+	border-right: 1px solid rgba(255, 79, 192, .35);
+	background:
+		linear-gradient(180deg, rgba(42, 11, 92, .85), rgba(14, 4, 36, .92) 60%),
+		#0d0329;
+}
+body.hk-neon .haitu-gallery-brand {
+	border-bottom: 1px solid rgba(255, 79, 192, .35);
+	background:
+		url("assets/fx/flare-white.png") right 8px top 6px / 64px no-repeat,
+		linear-gradient(145deg, rgba(255, 79, 192, .22), rgba(54, 226, 255, .08));
+}
+body.hk-neon .haitu-gallery-brand::after {
+	height: 22px;
+	bottom: -11px;
+	left: 18px;
+	right: 18px;
+	background:
+		url("assets/frame/divider-gold.png") left center / 96px 22px no-repeat,
+		url("assets/frame/divider-gold-r.png") right center / 96px 22px no-repeat,
+		linear-gradient(90deg, transparent 90px, rgba(255, 210, 63, .7) 90px, rgba(255, 210, 63, .7) calc(100% - 90px), transparent calc(100% - 90px)) center / 100% 2px no-repeat;
+}
+body.hk-neon .haitu-gallery-brand-title {
+	font-family: var(--hk-title);
+	color: transparent;
+	background: linear-gradient(180deg, #fff, #ffe7a0 45%, #ff9d1c);
+	-webkit-background-clip: text;
+	background-clip: text;
+	text-shadow: none;
+	filter: drop-shadow(0 0 10px rgba(255, 157, 28, .6));
+}
+body.hk-neon .haitu-gallery-brand-total { color: var(--haitu-muted); }
+body.hk-neon .haitu-gallery-package-title,
+body.hk-neon .haitu-gallery-package-section-title {
+	color: var(--hk-cyan);
+	text-shadow: 0 0 8px rgba(54, 226, 255, .7);
+	border-top-color: rgba(54, 226, 255, .3);
+}
+body.hk-neon .haitu-gallery-package-button {
+	border-radius: 12px;
+	border-left-width: 1px;
+	color: #e6dcff;
+}
+body.hk-neon .haitu-gallery-package-button:hover,
+body.hk-neon .haitu-gallery-package-button:focus-visible {
+	border-color: rgba(54, 226, 255, .6);
+	background: rgba(54, 226, 255, .12);
+	color: #fff;
+}
+body.hk-neon .haitu-gallery-package-button.active {
+	border-color: #fff;
+	background: linear-gradient(90deg, #ff4fc0, #8a5bff);
+	color: #fff;
+	box-shadow: 0 0 16px rgba(255, 79, 192, .7);
+}
+body.hk-neon .haitu-gallery-package-count {
+	border-radius: 999px;
+	opacity: .9;
+}
+
+/* ---------- 顶栏 ---------- */
+body.hk-neon .haitu-gallery-main {
+	background:
+		linear-gradient(rgba(125, 92, 255, .06) 1px, transparent 1px) 0 0 / 100% 34px,
+		linear-gradient(90deg, rgba(125, 92, 255, .06) 1px, transparent 1px) 0 0 / 34px 100%,
+		#120634;
+}
+body.hk-neon .haitu-gallery-header {
+	border-bottom: 1px solid rgba(255, 79, 192, .45);
+	background:
+		radial-gradient(ellipse at 15% 0%, rgba(255, 79, 192, .35), transparent 60%),
+		radial-gradient(ellipse at 90% 120%, rgba(54, 226, 255, .25), transparent 55%),
+		linear-gradient(100deg, #2a0b5c, #170540 60%, #120634);
+}
+body.hk-neon .haitu-gallery-header::after {
+	height: 2px;
+	background: linear-gradient(90deg, transparent, var(--hk-pink), var(--hk-cyan), transparent);
+	box-shadow: 0 0 10px rgba(255, 79, 192, .8);
+}
+body.hk-neon .haitu-gallery-current-title {
+	font-family: var(--hk-title);
+	color: #fff;
+	text-shadow: 0 0 10px var(--hk-pink), 0 0 26px rgba(255, 79, 192, .6), 0 3px 0 rgba(0, 0, 0, .5);
+}
+body.hk-neon .haitu-gallery-current-summary { color: var(--haitu-muted); }
+body.hk-neon .haitu-gallery-search-input {
+	border: 2px solid rgba(54, 226, 255, .65);
+	border-radius: 999px;
+	background: rgba(10, 2, 30, .8);
+	color: #fff;
+	font-family: inherit;
+	box-shadow: 0 0 10px rgba(54, 226, 255, .3), inset 0 0 8px rgba(54, 226, 255, .15);
+}
+body.hk-neon .haitu-gallery-search-input:focus {
+	border-color: var(--hk-cyan);
+	box-shadow: 0 0 16px rgba(54, 226, 255, .65);
+}
+body.hk-neon .haitu-gallery-search-input::placeholder { color: rgba(185, 169, 217, .8); }
+body.hk-neon .haitu-gallery-currency {
+	border: 2px solid rgba(255, 210, 63, .6);
+	border-radius: 16px;
+	background: rgba(10, 2, 30, .75);
+	box-shadow: 0 0 12px rgba(255, 210, 63, .3);
+}
+body.hk-neon .haitu-gallery-currency-row { color: #f2e8ff; }
+body.hk-neon .haitu-gallery-currency-row + .haitu-gallery-currency-row { border-top-color: rgba(255, 210, 63, .25); }
+body.hk-neon .haitu-gallery-currency-value {
+	color: var(--hk-gold);
+	font-family: Impact, "Arial Black", sans-serif;
+	text-shadow: 0 0 8px rgba(255, 210, 63, .7);
+}
+
+/* ---------- 通用按钮（金色主按钮 / 霓虹描边次按钮） ---------- */
+body.hk-neon .haitu-gallery-search-button,
+body.hk-neon .haitu-gallery-draw-button,
+body.hk-neon .haitu-gallery-upgrade-button,
+body.hk-neon .haitu-gallery-draw-history-button,
+body.hk-neon .haitu-exchange-actions button,
+body.hk-neon .haitu-gallery-shop-box-buy,
+body.hk-neon .haitu-stock-btn {
+	border: 2px solid rgba(255, 79, 192, .75);
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(58, 18, 110, .95), rgba(26, 6, 60, .95));
+	color: #fff;
+	font-family: inherit;
+	box-shadow: 0 0 10px rgba(255, 79, 192, .45), inset 0 0 10px rgba(255, 79, 192, .18);
+}
+body.hk-neon .haitu-gallery-search-button:hover,
+body.hk-neon .haitu-gallery-draw-button:hover,
+body.hk-neon .haitu-gallery-upgrade-button:hover,
+body.hk-neon .haitu-gallery-draw-history-button:hover,
+body.hk-neon .haitu-exchange-actions button:hover,
+body.hk-neon .haitu-gallery-shop-box-buy:hover:not(:disabled),
+body.hk-neon .haitu-stock-btn:hover,
+body.hk-neon .haitu-gallery-search-button:focus-visible,
+body.hk-neon .haitu-gallery-draw-button:focus-visible,
+body.hk-neon .haitu-gallery-upgrade-button:focus-visible {
+	border-color: var(--hk-cyan);
+	background: linear-gradient(180deg, rgba(70, 24, 130, .98), rgba(30, 8, 70, .98));
+	box-shadow: 0 0 18px rgba(54, 226, 255, .7);
+	filter: none;
+}
+body.hk-neon .haitu-gallery-draw-button-primary,
+body.hk-neon .haitu-exchange-actions .haitu-exchange-confirm {
+	border-color: #fff3b0;
+	background: linear-gradient(180deg, #fff7b0, #ffd23f 55%, #ff9d1c);
+	color: #3a0a2c;
+	text-shadow: none;
+	box-shadow: 0 0 18px rgba(255, 210, 63, .8), 0 4px 0 #a65a00;
+}
+body.hk-neon .haitu-gallery-draw-button-primary:hover,
+body.hk-neon .haitu-exchange-actions .haitu-exchange-confirm:hover {
+	background: linear-gradient(180deg, #fffbe0, #ffe066 55%, #ffad3a);
+	box-shadow: 0 0 28px rgba(255, 210, 63, 1), 0 4px 0 #a65a00;
+}
+
+body.hk-neon .haitu-gallery-shop-box-buy:disabled { opacity: .45; box-shadow: none; }
+
+/* ---------- 各页标题统一用站酷快乐体 ---------- */
+body.hk-neon .haitu-gallery-overlay [class*="-title"]:not(.haitu-gallery-package-title):not(.haitu-gallery-package-section-title),
+body.hk-neon .haitu-gallery-shop-rate-rarity,
+body.hk-neon .haitu-gallery-shop-box-name {
+	font-family: var(--hk-title);
+	font-weight: 400;
+	letter-spacing: .04em;
+}
+body.hk-neon .haitu-gallery-shop-intro {
+	border-left: 3px solid var(--hk-pink);
+	border-radius: 0 14px 14px 0;
+	background: linear-gradient(100deg, rgba(255, 79, 192, .2), rgba(54, 226, 255, .06) 70%, transparent);
+}
+body.hk-neon .haitu-gallery-shop-title,
+body.hk-neon .haitu-gallery-shop-box-title {
+	color: var(--hk-gold);
+	text-shadow: 0 0 10px rgba(255, 210, 63, .7);
+}
+body.hk-neon .haitu-gallery-shop-notice {
+	border: 1px solid rgba(125, 255, 156, .6);
+	border-radius: 999px;
+	background: rgba(125, 255, 156, .12);
+	color: #b9ffcc;
+}
+
+/* ---------- 卡片：统一霓虹玻璃底（顶部的品质色描边保留） ---------- */
+body.hk-neon .haitu-gallery-shop-rate,
+body.hk-neon .haitu-gallery-ban-card,
+body.hk-neon .haitu-select-character-card,
+body.hk-neon .haitu-gallery-shop-box-card,
+body.hk-neon .haitu-inventory-box-card,
+body.hk-neon .haitu-skin-gallery-card,
+body.hk-neon .haitu-mercenary-card,
+body.hk-neon .haitu-stats-mode-card,
+body.hk-neon .haitu-training-card,
+body.hk-neon .haitu-task-card {
+	border-right-color: rgba(185, 140, 255, .35);
+	border-bottom-color: rgba(185, 140, 255, .35);
+	border-left-color: rgba(185, 140, 255, .35);
+	border-radius: 14px;
+	background:
+		radial-gradient(ellipse at 50% 0%, rgba(255, 79, 192, .12), transparent 65%),
+		linear-gradient(180deg, rgba(34, 10, 74, .88), rgba(14, 4, 36, .92));
+	box-shadow: 0 0 10px rgba(125, 92, 255, .18), inset 0 0 16px rgba(125, 92, 255, .1);
+}
+body.hk-neon .haitu-task-card { border-top-color: rgba(185, 140, 255, .35); }
+body.hk-neon .haitu-gallery-ban-card:hover,
+body.hk-neon .haitu-select-character-card:hover,
+body.hk-neon .haitu-gallery-shop-box-card:hover,
+body.hk-neon .haitu-inventory-box-card:hover,
+body.hk-neon .haitu-skin-gallery-card:hover,
+body.hk-neon .haitu-mercenary-card:hover,
+body.hk-neon .haitu-task-card:hover {
+	border-right-color: rgba(54, 226, 255, .75);
+	border-bottom-color: rgba(54, 226, 255, .75);
+	border-left-color: rgba(54, 226, 255, .75);
+	box-shadow: 0 0 18px rgba(54, 226, 255, .45), inset 0 0 18px rgba(54, 226, 255, .12);
+}
+body.hk-neon .haitu-task-card-complete {
+	border-color: var(--hk-gold);
+	box-shadow: 0 0 18px rgba(255, 210, 63, .55);
+}
+body.hk-neon .haitu-select-character-card.selected {
+	border-color: var(--hk-gold);
+	box-shadow: 0 0 20px rgba(255, 210, 63, .8);
+}
+
+/* ---------- 滚动条 ---------- */
+body.hk-neon .haitu-gallery-package-list,
+body.hk-neon .haitu-gallery-content {
+	scrollbar-color: rgba(255, 79, 192, .6) transparent;
+}
+body.hk-neon .haitu-gallery-package-list::-webkit-scrollbar-thumb,
+body.hk-neon .haitu-gallery-content::-webkit-scrollbar-thumb {
+	background: linear-gradient(180deg, var(--hk-pink), var(--hk-cyan));
+	background-clip: padding-box;
+	border-radius: 999px;
+}
+
+/* ---------- 兑换弹窗 / 金额提示 ---------- */
+body.hk-neon .haitu-exchange-overlay { background: rgba(6, 1, 20, .78); }
+body.hk-neon .haitu-exchange-dialog {
+	border: 2px solid var(--hk-pink);
+	border-radius: 20px;
+	background:
+		url("assets/fx/halo-gold.png") center -150px / 300px no-repeat,
+		linear-gradient(160deg, #2a0b5c, #12042c 70%);
+	color: #fff4ff;
+	box-shadow: 0 0 30px rgba(255, 79, 192, .55), 0 20px 60px rgba(0, 0, 0, .7);
+}
+body.hk-neon .haitu-exchange-title {
+	font-family: var(--hk-title);
+	color: var(--hk-gold);
+	text-shadow: 0 0 12px rgba(255, 210, 63, .8);
+}
+body.hk-neon .haitu-exchange-selector button,
+body.hk-neon .haitu-exchange-selector input {
+	border: 2px solid rgba(54, 226, 255, .6);
+	border-radius: 12px;
+	background: rgba(10, 2, 30, .8);
+	color: #fff;
+}
+body.hk-neon .haitu-money-toast {
+	border: 2px solid rgba(255, 210, 63, .85);
+	border-radius: 999px;
+	background: linear-gradient(100deg, rgba(42, 11, 92, .96), rgba(80, 14, 80, .96));
+	color: #fff4c8;
+	font-family: inherit;
+	box-shadow: 0 0 16px rgba(255, 210, 63, .55), 0 6px 18px rgba(0, 0, 0, .5);
+}
+body.hk-neon .haitu-money-toast-gain { border-left-width: 2px; }
+body.hk-neon .haitu-money-toast-cost { border-color: #ff6464; color: #ffd6e4; }
+
+/* ---------- 抽卡页：左侧卡池列表 + 右侧横幅 / UP信息 / 抽卡按钮 ---------- */
+body.hk-neon .haitu-gallery-draw-page.haitu-draw-has-pools {
+	display: grid;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	grid-template-columns: clamp(210px, 17vw, 290px) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: clamp(14px, 1.6vw, 26px);
+}
+body.hk-neon .haitu-draw-stage {
+	position: relative;
+	display: grid;
+	min-width: 0;
+	min-height: 0;
+	grid-template-rows: minmax(0, 1fr) auto auto;
+	gap: clamp(10px, 1.6vh, 18px);
+}
+body.hk-neon .haitu-draw-has-pools .haitu-gallery-draw-banner-image {
+	border: 2px solid var(--hk-pink);
+	border-radius: 16px;
+	box-shadow: 0 0 26px rgba(255, 79, 192, .45), 0 16px 40px rgba(0, 0, 0, .55);
+}
+body.hk-neon .haitu-draw-pool-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 4px 6px 4px 2px;
+	scrollbar-width: thin;
+}
+body.hk-neon .haitu-draw-pool-item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 auto;
+	padding: 0;
+	overflow: hidden;
+	border: 2px solid rgba(185, 140, 255, .35);
+	border-radius: 14px;
+	background: rgba(16, 4, 40, .85);
+	color: #fff;
+	text-align: left;
+	cursor: pointer;
+	transition: transform 140ms ease, border-color 140ms ease;
+}
+body.hk-neon .haitu-draw-pool-item:hover { transform: translateX(4px); border-color: rgba(54, 226, 255, .7); }
+body.hk-neon .haitu-draw-pool-item.active {
+	border-color: var(--hk-cyan);
+	box-shadow: 0 0 16px rgba(54, 226, 255, .6);
+}
+body.hk-neon .haitu-draw-pool-item.active::after {
+	content: "";
+	position: absolute;
+	top: 12px;
+	bottom: 12px;
+	left: 0;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--hk-cyan);
+	box-shadow: 0 0 10px var(--hk-cyan);
+}
+body.hk-neon .haitu-draw-pool-thumb {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1797 / 875;
+	object-fit: cover;
+	object-position: 30% 50%;
+	opacity: .78;
+}
+body.hk-neon .haitu-draw-pool-item.active .haitu-draw-pool-thumb,
+body.hk-neon .haitu-draw-pool-item:hover .haitu-draw-pool-thumb { opacity: 1; }
+body.hk-neon .haitu-draw-pool-text { display: grid; gap: 2px; padding: 8px 12px 10px; }
+body.hk-neon .haitu-draw-pool-kind {
+	justify-self: start;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: rgba(54, 226, 255, .16);
+	color: var(--hk-cyan);
+	font: 700 11px/1.5 var(--hk-sans);
+}
+body.hk-neon .haitu-draw-pool-item.is-limited .haitu-draw-pool-kind { background: rgba(255, 79, 192, .2); color: #ff9ad8; }
+body.hk-neon .haitu-draw-pool-name { font: 400 19px/1.25 var(--hk-title); letter-spacing: .04em; color: #fff4c8; }
+body.hk-neon .haitu-draw-pool-sub { color: #bfb0e6; font: 12px/1.4 var(--hk-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+body.hk-neon .haitu-draw-pool-info {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 18px;
+	padding: 10px 16px;
+	border: 1px solid rgba(185, 140, 255, .3);
+	border-radius: 14px;
+	background: rgba(14, 3, 36, .78);
+}
+body.hk-neon .haitu-draw-pool-up { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.hk-neon .haitu-draw-pool-label { color: var(--hk-gold); font: 400 18px/1 var(--hk-title); margin-right: 4px; }
+body.hk-neon .haitu-draw-pool-note { color: #d9ccff; font: 14px/1.4 var(--hk-sans); }
+body.hk-neon .haitu-draw-pool-chip {
+	padding: 3px 12px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .05);
+	font: 700 14px/1.4 var(--hk-sans);
+}
+body.hk-neon .haitu-draw-pool-chip.is-legend { color: #ff8a4c; }
+body.hk-neon .haitu-draw-pool-chip.is-epic { color: #ffd84d; }
+body.hk-neon .haitu-draw-pool-chip.is-rare { color: #c3a6ff; }
+body.hk-neon .haitu-draw-pool-chip.is-junk { color: #e2dcef; }
+body.hk-neon .haitu-draw-pool-chip.is-guaranteed { background: rgba(255, 210, 63, .18); box-shadow: 0 0 10px rgba(255, 210, 63, .5); }
+body.hk-neon .haitu-draw-pool-chip.is-guaranteed::after { content: " · 必UP"; font-weight: 400; }
+body.hk-neon .haitu-draw-pool-rates { display: flex; flex-wrap: wrap; gap: 6px; }
+body.hk-neon .haitu-draw-pool-rate {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, .06);
+}
+body.hk-neon .haitu-draw-pool-rate-key { color: #bfb0e6; font: 12px/1.4 var(--hk-sans); }
+body.hk-neon .haitu-draw-pool-rate-value { color: #fff; font: 15px/1.2 Impact, "Arial Black", var(--hk-sans); letter-spacing: .03em; }
+body.hk-neon .haitu-draw-pool-rate.is-legend .haitu-draw-pool-rate-value { color: #ff8a4c; }
+body.hk-neon .haitu-draw-pool-rate.is-epic .haitu-draw-pool-rate-value { color: #ffd84d; }
+body.hk-neon .haitu-draw-pool-rate.is-rare .haitu-draw-pool-rate-value { color: #c3a6ff; }
+
+@media (max-width: 760px) {
+	body.hk-neon .haitu-gallery-draw-page.haitu-draw-has-pools { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+	body.hk-neon .haitu-draw-pool-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+	body.hk-neon .haitu-draw-pool-item { width: 180px; }
+}
+
+/* 抽卡结果：本期UP角标 */
+.haitu-draw-result-up-tag {
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	z-index: 2;
+	padding: 2px 9px;
+	border: 1px solid #fff3b0;
+	border-radius: 999px;
+	background: linear-gradient(180deg, #fff7b0, #ffd23f 55%, #ff9d1c);
+	color: #3a0a2c;
+	font: 900 12px/1.2 Impact, "Arial Black", sans-serif;
+	letter-spacing: .06em;
+	box-shadow: 0 0 10px rgba(255, 210, 63, .8);
+	pointer-events: none;
+}
+.haitu-draw-result-card-up { box-shadow: 0 0 22px rgba(255, 210, 63, .55); }
+
+/* 全屏抽卡结果：深色舞台 + 卡片居中 */
+body.hk-neon .haitu-draw-result-panel {
+	border: 0 !important;
+	background:
+		radial-gradient(ellipse at 50% 45%, rgba(255, 79, 192, .22), transparent 60%),
+		radial-gradient(ellipse at 50% 110%, rgba(54, 226, 255, .18), transparent 55%),
+		#0d0326 !important;
+	box-shadow: none !important;
+}
+body.hk-neon .haitu-draw-result-grid { align-content: center; justify-content: center; }
+
+/* 抽卡记录按钮并入按钮行，避免遮住横幅 */
+body.hk-neon .haitu-draw-stage .haitu-gallery-draw-actions {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: center;
+	width: min(100%, 820px);
+}
+body.hk-neon .haitu-draw-stage .haitu-gallery-draw-history-button {
+	position: static;
+	align-self: stretch;
+	padding: 0 18px;
+	font-size: 14px;
+}
+
+/* 全屏后各页内容放宽，信息一屏铺开 */
+body.hk-neon :is(.haitu-gallery-shop-page, .haitu-gallery-ban-page, .haitu-task-page, .haitu-skin-gallery-page, .haitu-stats-page) {
+	width: min(100%, 1480px) !important;
+	max-width: none !important;
+}
+body.hk-neon .haitu-gallery-shop-page { gap: 26px; }
+
+/* ---------- 单页模式：去掉侧栏，每个功能从大厅单独进入 ---------- */
+.haitu-gallery-overlay.haitu-gallery-solo .haitu-gallery-panel { grid-template-columns: minmax(0, 1fr) !important; }
+.haitu-gallery-overlay.haitu-gallery-solo .haitu-gallery-sidebar { display: none !important; }
+.haitu-gallery-overlay.haitu-gallery-solo .haitu-gallery-main { grid-column: 1 / -1; }
+
+/* 从大厅进来时，右上角的 × 变成左上角的「返回大厅」 */
+.haitu-gallery-overlay.hk-from-lobby .haitu-gallery-header { padding-left: 176px; }
+.haitu-gallery-overlay .haitu-gallery-close.hk-back-lobby {
+	left: 30px;
+	right: auto;
+	top: 30px;
+	width: auto;
+	height: 44px;
+	padding: 0 22px 0 18px;
+	border-radius: 999px;
+	font: 700 16px/40px "Microsoft YaHei", "PingFang SC", sans-serif;
+	letter-spacing: .12em;
+	white-space: nowrap;
+}
+.haitu-gallery-overlay .haitu-gallery-close.hk-back-lobby::before { content: "‹ "; font-size: 22px; line-height: 1; }
+body.hk-neon .haitu-gallery-close.hk-back-lobby {
+	border: 2px solid var(--hk-cyan);
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(54, 226, 255, .2), rgba(20, 6, 48, .92));
+	color: #fff;
+	box-shadow: 0 0 14px rgba(54, 226, 255, .55);
+	font: 700 16px/40px "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+/* 已抽武将：武将包 / 品质筛选条 */
+.haitu-gallery-overlay .haitu-collection-bar {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 18px 28px 4px;
+}
+.haitu-gallery-overlay .haitu-collection-row { position: relative; display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+.haitu-gallery-overlay .haitu-collection-label {
+	position: relative;
+	flex: none;
+	width: 64px;
+	padding-top: 7px;
+	color: #36e2ff;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .2em;
+	text-shadow: 0 0 8px rgba(54, 226, 255, .7);
+}
+.haitu-gallery-overlay .haitu-collection-chips { position: relative; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.haitu-gallery-overlay .haitu-collection-chips .haitu-gallery-package-button {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 6px 14px;
+	border: 1.5px solid rgba(185, 160, 255, .35);
+	border-radius: 999px;
+	background: rgba(20, 6, 48, .7);
+	color: #e6dcff;
+	font-size: 14px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.haitu-gallery-overlay .haitu-collection-chips .haitu-gallery-package-button:hover {
+	border-color: rgba(54, 226, 255, .7);
+	background: rgba(54, 226, 255, .14);
+	color: #fff;
+}
+.haitu-gallery-overlay .haitu-collection-chips .haitu-gallery-package-button.active {
+	border-color: #fff;
+	background: linear-gradient(90deg, #ff4fc0, #8a5bff);
+	color: #fff;
+	box-shadow: 0 0 14px rgba(255, 79, 192, .65);
+}
+.haitu-gallery-overlay .haitu-collection-chips .haitu-gallery-package-name { position: relative; }
+.haitu-gallery-overlay .haitu-collection-chips .haitu-gallery-package-count {
+	position: relative;
+	min-width: 22px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .14);
+	font-size: 12px;
+	line-height: 18px;
+	text-align: center;
+}
+
+/* 社交：手机页铺满内容区，不滚动 */
+.haitu-gallery-overlay.haitu-gallery-page-social .haitu-gallery-content { overflow: hidden; }
+.haitu-gallery-overlay.haitu-gallery-page-social .haitu-gallery-grid { height: 100%; min-height: 0; padding: 0; }
+.haitu-gallery-overlay .haitu-social-page.haitu-social-phone-page {
+	display: block;
+	height: 100%;
+	min-height: 0;
+	background:
+		radial-gradient(ellipse at 30% 50%, rgba(255, 79, 192, .12), transparent 55%),
+		radial-gradient(ellipse at 75% 40%, rgba(54, 226, 255, .1), transparent 50%);
+}
+
+/* 从大厅直接进变身屋：只显示变身屋 */
+.haitu-gallery-overlay.haitu-gallery-transform-only .haitu-gallery-panel { visibility: hidden; }
+.haitu-gallery-overlay.haitu-gallery-transform-only .haitu-transform-overlay { visibility: visible; }
+
+/* ---------- 右上角货币条：每个页面只显示相关的货币 ---------- */
+.haitu-gallery-overlay .haitu-gallery-header-show-currency .haitu-gallery-currency {
+	display: flex !important;
+	align-self: center;
+	justify-self: end;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 10px;
+	width: auto;
+	max-width: 62vw;
+	margin: 0;
+	padding: 0;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+	overflow: visible;
+}
+.haitu-gallery-overlay .haitu-gallery-currency-row {
+	--tint: #ffd23f;
+	position: relative;
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	min-height: 0;
+	height: 44px;
+	padding: 0 18px 0 6px !important;
+	border: 2px solid color-mix(in srgb, var(--tint) 75%, transparent) !important;
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(30, 10, 66, .92), rgba(10, 2, 28, .92));
+	box-shadow: 0 0 12px color-mix(in srgb, var(--tint) 45%, transparent), inset 0 0 10px color-mix(in srgb, var(--tint) 18%, transparent);
+	white-space: nowrap;
+}
+.haitu-gallery-overlay .haitu-gallery-currency-row + .haitu-gallery-currency-row { border-top-width: 2px; }
+.haitu-gallery-overlay .haitu-gallery-currency-row[hidden] { display: none !important; }
+.haitu-gallery-overlay .haitu-gallery-currency-icon {
+	position: relative;
+	width: 36px;
+	height: 36px;
+	border-radius: 0;
+	object-fit: contain;
+	filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tint) 70%, transparent));
+}
+.haitu-gallery-overlay .haitu-gallery-currency-name {
+	position: relative;
+	color: rgba(242, 232, 255, .75);
+	font: 12px/1 "Microsoft YaHei", sans-serif;
+}
+.haitu-gallery-overlay .haitu-gallery-currency-value {
+	position: relative;
+	min-width: 2ch;
+	color: #fff !important;
+	font: 400 21px/1 Impact, "Arial Black", sans-serif !important;
+	letter-spacing: .03em;
+	text-align: left;
+	text-shadow: 0 0 8px var(--tint) !important;
+}
+
+/* 变身屋：幻岩粉在右上角 */
+.haitu-transform-head .haitu-transform-title { flex: 1; }
+.haitu-transform-wallet {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 40px;
+	padding: 0 16px 0 5px;
+	border: 2px solid rgba(214, 139, 255, .75);
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgba(30, 10, 66, .92), rgba(10, 2, 28, .92));
+	box-shadow: 0 0 12px rgba(214, 139, 255, .45);
+	white-space: nowrap;
+}
+.haitu-transform-wallet img { position: relative; width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 5px rgba(214, 139, 255, .7)); }
+.haitu-transform-wallet-label { position: relative; color: rgba(242, 232, 255, .75); font: 12px/1 "Microsoft YaHei", sans-serif; }
+.haitu-transform-wallet .haitu-transform-balance {
+	position: relative !important;
+	inset: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: #fff !important;
+	font: 400 20px/1 Impact, "Arial Black", sans-serif !important;
+	text-shadow: 0 0 8px #d68bff;
+}
+
+/* =====================================================================
+   修炼台：法阵居中，四个修炼位分在两侧（装饰素材见 assets/xiulian/）
+   ===================================================================== */
+.haitu-gallery-overlay.haitu-gallery-page-xiulian .haitu-gallery-content { overflow: hidden; }
+.haitu-gallery-overlay.haitu-gallery-page-xiulian .haitu-gallery-grid { height: 100%; min-height: 0; padding: 0; }
+.haitu-xiulian-page :where(div, img, button) { position: relative; box-sizing: border-box; transition: none; }
+.haitu-xiulian-page {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(260px, 1fr) minmax(360px, auto) minmax(260px, 1fr);
+	align-items: center;
+	gap: clamp(16px, 2.4vw, 48px);
+	height: 100%;
+	padding: 18px clamp(18px, 3vw, 54px);
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 50% 46%, rgba(255, 210, 63, .16), transparent 42%),
+		radial-gradient(ellipse at 50% 100%, rgba(125, 92, 255, .3), transparent 55%),
+		linear-gradient(180deg, #120634, #1b0748 60%, #120634);
+}
+
+/* --- 装饰 --- */
+.haitu-xiulian-page .haitu-xl-decor { position: absolute; inset: 0; pointer-events: none; }
+.haitu-xiulian-page .haitu-xl-cloud { position: absolute; width: clamp(200px, 22vw, 360px); opacity: .85; animation: haitu-xl-drift 14s ease-in-out infinite; }
+.haitu-xiulian-page .haitu-xl-cloud.is-left { left: -40px; bottom: -14px; }
+.haitu-xiulian-page .haitu-xl-cloud.is-right { right: -40px; bottom: -10px; transform: scaleX(-1); animation-delay: -6s; }
+.haitu-xiulian-page .haitu-xl-cloud.is-top { left: 50%; top: -60px; width: clamp(160px, 16vw, 260px); margin-left: -130px; opacity: .45; animation-delay: -3s; }
+@keyframes haitu-xl-drift { 0%, 100% { translate: 0 0; } 50% { translate: 14px -6px; } }
+.haitu-xiulian-page .haitu-xl-censer { position: absolute; bottom: 6%; width: 92px; }
+.haitu-xiulian-page .haitu-xl-censer.is-left { left: 33%; }
+.haitu-xiulian-page .haitu-xl-censer.is-right { right: 33%; }
+.haitu-xiulian-page .haitu-xl-censer-body { display: block; width: 92px; }
+.haitu-xiulian-page .haitu-xl-smoke {
+	position: absolute;
+	left: 50%;
+	bottom: 70px;
+	width: 44px;
+	margin-left: -22px;
+	transform-origin: 50% 100%;
+	animation: haitu-xl-smoke 5s ease-in-out infinite;
+}
+.haitu-xiulian-page .haitu-xl-censer.is-right .haitu-xl-smoke { animation-delay: -2.4s; }
+@keyframes haitu-xl-smoke {
+	0% { opacity: 0; transform: scaleY(.6) skewX(0deg); }
+	30% { opacity: .9; }
+	100% { opacity: 0; transform: scaleY(1.15) skewX(-8deg) translateY(-18px); }
+}
+.haitu-xiulian-page .haitu-xl-sparks { position: absolute; inset: 0; overflow: hidden; }
+.haitu-xiulian-page .haitu-xl-sparks i {
+	position: absolute;
+	bottom: -10px;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: #fff3b0;
+	box-shadow: 0 0 8px 2px rgba(255, 210, 63, .8);
+	opacity: 0;
+	animation: haitu-xl-rise 9s linear infinite;
+}
+.haitu-xiulian-page .haitu-xl-sparks i:nth-child(3n) { background: #bff6ff; box-shadow: 0 0 8px 2px rgba(54, 226, 255, .8); }
+.haitu-xiulian-page .haitu-xl-sparks i:nth-child(4n) { width: 3px; height: 3px; }
+@keyframes haitu-xl-rise {
+	0% { opacity: 0; transform: translate(0, 0); }
+	15% { opacity: .9; }
+	100% { opacity: 0; transform: translate(var(--drift, 0), -88vh); }
+}
+
+/* --- 中央修炼台 --- */
+.haitu-xiulian-page .haitu-xl-altar { display: flex; flex-direction: column; align-items: center; z-index: 1; }
+.haitu-xiulian-page .haitu-xl-circle { width: min(34vw, 58vh, 560px); aspect-ratio: 1; }
+.haitu-xiulian-page .haitu-xl-circle > img { position: absolute; pointer-events: none; user-select: none; }
+.haitu-xiulian-page .haitu-xl-aura {
+	position: absolute;
+	inset: 14%;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 243, 176, .45), rgba(255, 79, 192, .18) 45%, transparent 70%);
+	filter: blur(6px);
+	animation: haitu-xl-pulse 4s ease-in-out infinite;
+}
+@keyframes haitu-xl-pulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+.haitu-xiulian-page .haitu-xl-ring-outer { inset: 0; width: 100%; height: 100%; animation: haitu-xl-spin 120s linear infinite; }
+.haitu-xiulian-page .haitu-xl-ring-inner { inset: 13.3%; width: 73.4%; height: 73.4%; animation: haitu-xl-spin 70s linear infinite reverse; }
+@keyframes haitu-xl-spin { to { transform: rotate(360deg); } }
+.haitu-xiulian-page .haitu-xl-lotus { left: 25%; bottom: 21%; width: 50%; }
+.haitu-xiulian-page .haitu-xl-sage { left: 30%; top: 22%; width: 40%; animation: haitu-xl-float 6s ease-in-out infinite; }
+@keyframes haitu-xl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.haitu-xiulian-page .haitu-xl-altar:not(.is-active):not(.is-ready) .haitu-xl-ring-outer,
+.haitu-xiulian-page .haitu-xl-altar:not(.is-active):not(.is-ready) .haitu-xl-ring-inner { animation-duration: 360s; opacity: .7; }
+.haitu-xiulian-page .haitu-xl-altar.is-ready .haitu-xl-aura { background: radial-gradient(circle, rgba(255, 243, 176, .8), rgba(255, 210, 63, .35) 45%, transparent 70%); }
+
+.haitu-xiulian-page .haitu-xl-info { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: -2%; }
+.haitu-xiulian-page .haitu-xl-title {
+	font-family: "HK Kuaile", "Microsoft YaHei", sans-serif;
+	font-size: clamp(28px, 2.6vw, 40px);
+	letter-spacing: .3em;
+	color: #fff;
+	text-shadow: 0 0 12px #ffd23f, 0 0 28px rgba(255, 79, 192, .6);
+}
+.haitu-xiulian-page .haitu-xl-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.haitu-xiulian-page .haitu-xl-stat {
+	padding: 5px 14px;
+	border-radius: 999px;
+	background: rgba(10, 2, 30, .72);
+	border: 1.5px solid rgba(255, 210, 63, .45);
+	color: #d8cdf2;
+	font-size: 13px;
+	white-space: nowrap;
+}
+.haitu-xiulian-page .haitu-xl-stat b { margin-left: 4px; color: #ffd23f; font: 400 17px/1 Impact, "Arial Black", sans-serif; letter-spacing: .03em; }
+.haitu-xiulian-page .haitu-xl-claim-all {
+	padding: 10px 34px;
+	border: 0;
+	border-radius: 999px;
+	background: linear-gradient(180deg, #fff7b0, #ffd23f 55%, #ff9d1c);
+	color: #2a0838;
+	font: 800 17px/1 "Microsoft YaHei", sans-serif;
+	letter-spacing: .12em;
+	box-shadow: 0 0 18px rgba(255, 210, 63, .8), 0 3px 0 #a65a00;
+	cursor: pointer;
+	animation: haitu-xl-beat 1.6s ease-in-out infinite;
+}
+.haitu-xiulian-page .haitu-xl-claim-all[hidden] { display: none; }
+@keyframes haitu-xl-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.haitu-xiulian-page .haitu-xl-rule { color: rgba(216, 205, 242, .65); font-size: 12px; letter-spacing: .08em; }
+
+/* --- 修炼位 --- */
+.haitu-xiulian-page .haitu-xl-side { display: flex; flex-direction: column; gap: clamp(16px, 3vh, 34px); z-index: 1; }
+.haitu-xiulian-page .haitu-xl-side.is-left { align-items: flex-end; }
+.haitu-xiulian-page .haitu-xl-side.is-right { align-items: flex-start; }
+.haitu-xiulian-page .haitu-xl-slot {
+	--c: #ffd23f;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	width: min(100%, 400px);
+	padding: 18px 20px;
+	border-radius: 24px;
+	background:
+		radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--c) 22%, transparent), transparent 55%),
+		linear-gradient(110deg, rgba(34, 10, 74, .92), rgba(12, 3, 30, .9));
+	border: 2px solid color-mix(in srgb, var(--c) 60%, transparent);
+	box-shadow: 0 0 16px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.haitu-xiulian-page .haitu-xl-side.is-right .haitu-xl-slot { flex-direction: row-reverse; text-align: right; }
+.haitu-xiulian-page .haitu-xl-slot.is-done { border-color: var(--c); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 65%, transparent); }
+.haitu-xiulian-page .haitu-xl-ring {
+	--p: 0deg;
+	flex: none;
+	width: clamp(96px, 8vw, 128px);
+	aspect-ratio: 1;
+	padding: 7px;
+	border-radius: 50%;
+	background: conic-gradient(var(--c) var(--p), rgba(255, 255, 255, .1) 0);
+	box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+	cursor: default;
+}
+.haitu-xiulian-page .haitu-xl-slot.is-empty .haitu-xl-ring,
+.haitu-xiulian-page .haitu-xl-slot.is-done .haitu-xl-ring { cursor: pointer; }
+.haitu-xiulian-page .haitu-xl-slot.is-empty .haitu-xl-ring { background: none; border: 2px dashed color-mix(in srgb, var(--c) 70%, transparent); box-shadow: none; }
+.haitu-xiulian-page .haitu-xl-slot.is-done .haitu-xl-ring { animation: haitu-xl-ready 1.8s ease-in-out infinite; }
+@keyframes haitu-xl-ready { 0%, 100% { box-shadow: 0 0 10px var(--c); } 50% { box-shadow: 0 0 30px var(--c), 0 0 60px color-mix(in srgb, var(--c) 50%, transparent); } }
+.haitu-xiulian-page .haitu-xl-portrait {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background-color: #1d0b44;
+	background-size: cover;
+	background-position: center 18%;
+	box-shadow: inset 0 0 0 3px #12042c;
+	overflow: hidden;
+}
+.haitu-xiulian-page .haitu-xl-plus {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	color: var(--c);
+	font: 300 54px/1 Arial, sans-serif;
+	text-shadow: 0 0 12px var(--c);
+}
+.haitu-xiulian-page .haitu-xl-slot.is-empty .haitu-xl-ring:hover .haitu-xl-portrait { background-color: rgba(255, 255, 255, .08); }
+.haitu-xiulian-page .haitu-xl-done-tag {
+	position: absolute;
+	left: 50%;
+	bottom: -6px;
+	transform: translateX(-50%);
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--c);
+	color: #2a0838;
+	font-size: 12px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+.haitu-xiulian-page .haitu-xl-slot-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.haitu-xiulian-page .haitu-xl-side.is-right .haitu-xl-slot-body { align-items: flex-end; }
+.haitu-xiulian-page .haitu-xl-slot-rarity {
+	align-self: flex-start;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--c) 22%, transparent);
+	color: var(--c);
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: .1em;
+}
+.haitu-xiulian-page .haitu-xl-side.is-right .haitu-xl-slot-rarity { align-self: flex-end; }
+.haitu-xiulian-page .haitu-xl-name { overflow: hidden; color: #fff; font-size: 20px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+.haitu-xiulian-page .haitu-xl-timer {
+	color: var(--c);
+	font: 400 26px/1 Impact, "Arial Black", sans-serif;
+	letter-spacing: .06em;
+	text-shadow: 0 0 10px color-mix(in srgb, var(--c) 70%, transparent);
+	font-variant-numeric: tabular-nums;
+}
+.haitu-xiulian-page .haitu-xl-timer.is-idle { color: rgba(216, 205, 242, .7); font: 13px/1.4 "Microsoft YaHei", sans-serif; text-shadow: none; letter-spacing: 0; }
+.haitu-xiulian-page .haitu-xl-actions { display: flex; gap: 8px; margin-top: 4px; }
+.haitu-xiulian-page .haitu-xl-btn {
+	padding: 6px 14px;
+	border: 1.5px solid rgba(255, 255, 255, .25);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .06);
+	color: #e6dcff;
+	font: 700 13px/1.2 "Microsoft YaHei", sans-serif;
+	cursor: pointer;
+}
+.haitu-xiulian-page .haitu-xl-btn:hover { border-color: var(--c); color: #fff; }
+.haitu-xiulian-page .haitu-xl-btn.is-primary {
+	border-color: transparent;
+	background: linear-gradient(180deg, #fff7b0, #ffd23f 55%, #ff9d1c);
+	color: #2a0838;
+	box-shadow: 0 0 12px rgba(255, 210, 63, .6);
+}
+
+@media (max-width: 1100px), (max-height: 600px) {
+	.haitu-xiulian-page { grid-template-columns: minmax(220px, 1fr) minmax(260px, auto) minmax(220px, 1fr); padding: 10px 14px; }
+	.haitu-xiulian-page .haitu-xl-slot { gap: 12px; padding: 12px 14px; }
+	.haitu-xiulian-page .haitu-xl-name { font-size: 16px; }
+	.haitu-xiulian-page .haitu-xl-timer { font-size: 20px; }
+	.haitu-xiulian-page .haitu-xl-censer { display: none; }
+}
+
+
+/* ===== 武将特效页：五类演出 + 特训图块 ===== */
+.haitu-fx-page :where(div, img, i) { position: relative; box-sizing: border-box; transition: none; }
+.haitu-fx-page {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	min-height: 100%;
+	padding: 18px clamp(16px, 2.6vw, 44px) 28px;
+	background:
+		radial-gradient(ellipse at 20% 0%, rgba(255, 122, 58, .14), transparent 40%),
+		radial-gradient(ellipse at 80% 0%, rgba(63, 224, 192, .12), transparent 42%),
+		linear-gradient(180deg, #120634, #170640 70%, #120634);
+	color: #f3ecff;
+}
+.haitu-fx-page .haitu-fx-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.haitu-fx-page .haitu-fx-kicker { font-family: "HK Future", var(--hk-title, sans-serif); font-size: 12px; letter-spacing: .22em; color: #ff8bd8; }
+.haitu-fx-page .haitu-fx-title { font-family: var(--hk-title, "HK Kuaile"); font-size: 26px; color: #fff; text-shadow: 0 0 14px rgba(255, 139, 216, .55); }
+.haitu-fx-page .haitu-fx-hint { font-size: 12px; color: rgba(243, 236, 255, .55); }
+
+/* --- 五张演出卡 --- */
+.haitu-fx-page .haitu-fx-types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
+.haitu-fx-page .haitu-fx-type {
+	--c: #ff7a3a;
+	--c2: rgba(255, 122, 58, .2);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px 10px 12px;
+	border-radius: 18px;
+	border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+	background: linear-gradient(180deg, var(--c2), rgba(10, 4, 30, .85) 70%);
+	box-shadow: 0 10px 26px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .04);
+	cursor: pointer;
+	overflow: hidden;
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+.haitu-fx-page .haitu-fx-type:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0, 0, 0, .45), 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+.haitu-fx-page .haitu-fx-type.is-magic { --c: #b77bff; --c2: rgba(183, 123, 255, .22); }
+.haitu-fx-page .haitu-fx-type.is-politics { --c: #f2c14e; --c2: rgba(242, 193, 78, .2); }
+.haitu-fx-page .haitu-fx-type.is-tech { --c: #3fe0c0; --c2: rgba(63, 224, 192, .18); }
+.haitu-fx-page .haitu-fx-type.is-special { --c: #6ce8dc; --c2: rgba(255, 182, 72, .18); }
+.haitu-fx-page .haitu-fx-stage {
+	aspect-ratio: 5 / 4;
+	border-radius: 14px;
+	overflow: hidden;
+	display: grid;
+	place-items: center;
+	background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 30%, transparent), rgba(6, 2, 20, .9) 70%);
+}
+.haitu-fx-page .haitu-fx-stage-bg, .haitu-fx-page .haitu-fx-stage-anim { position: absolute; inset: 0; pointer-events: none; }
+.haitu-fx-page .haitu-fx-glyph {
+	position: absolute;
+	right: 6px;
+	bottom: -10px;
+	font-family: var(--hk-title, "HK Kuaile");
+	font-size: clamp(54px, 6vw, 96px);
+	line-height: 1;
+	color: var(--c);
+	opacity: .16;
+	pointer-events: none;
+}
+.haitu-fx-page .haitu-fx-emblem { width: 70%; height: 70%; object-fit: contain; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c) 70%, transparent)); }
+.haitu-fx-page .haitu-fx-type-foot { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.haitu-fx-page .haitu-fx-type-name { font-family: var(--hk-title, "HK Kuaile"); font-size: 22px; color: #fff; text-shadow: 0 0 10px var(--c); }
+.haitu-fx-page .haitu-fx-type-count {
+	min-width: 30px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-family: "HK Future", sans-serif;
+	font-size: 13px;
+	text-align: center;
+	color: #0b0420;
+	background: var(--c);
+}
+.haitu-fx-page .haitu-fx-type-tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 4px; }
+.haitu-fx-page .haitu-fx-chip {
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	color: color-mix(in srgb, var(--c) 70%, white);
+	background: color-mix(in srgb, var(--c) 14%, transparent);
+	border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+}
+
+/* 武术：斜向刀光 */
+.haitu-fx-page .is-martial .haitu-fx-stage-anim i {
+	position: absolute;
+	left: -30%;
+	top: calc(18% + var(--i) * 13%);
+	width: 160%;
+	height: 3px;
+	background: linear-gradient(90deg, transparent, rgba(255, 220, 180, .95) 45%, #fff 50%, transparent 58%);
+	transform: rotate(-32deg) translateX(-60%);
+	animation: haitu-fx-slash 2.6s cubic-bezier(.6, 0, .3, 1) infinite;
+	animation-delay: calc(var(--i) * .32s);
+	opacity: .8;
+}
+@keyframes haitu-fx-slash { 0% { transform: rotate(-32deg) translateX(-60%); opacity: 0; } 15% { opacity: .9; } 45%, 100% { transform: rotate(-32deg) translateX(60%); opacity: 0; } }
+.haitu-fx-page .is-martial .haitu-fx-emblem { animation: haitu-fx-shake 2.6s ease-in-out infinite; }
+@keyframes haitu-fx-shake { 0%, 70%, 100% { transform: none; } 74% { transform: translate(2px, -2px) rotate(2deg); } 78% { transform: translate(-2px, 1px) rotate(-1deg); } }
+
+/* 法术：旋转法阵 */
+.haitu-fx-page .is-magic .haitu-fx-emblem { animation: haitu-fx-spin 26s linear infinite; }
+.haitu-fx-page .is-magic .haitu-fx-stage-anim i {
+	position: absolute;
+	left: calc(14% + var(--i) * 14%);
+	bottom: -8px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #e8d6ff;
+	box-shadow: 0 0 8px #b77bff;
+	animation: haitu-fx-rise 3.2s ease-in infinite;
+	animation-delay: calc(var(--i) * -.55s);
+}
+@keyframes haitu-fx-spin { to { transform: rotate(360deg); } }
+@keyframes haitu-fx-rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-240px) scale(1); opacity: 0; } }
+
+/* 权术：棋盘线 + 落印 */
+.haitu-fx-page .is-politics .haitu-fx-stage-bg {
+	background:
+		repeating-linear-gradient(0deg, rgba(242, 193, 78, .14) 0 1px, transparent 1px 22px),
+		repeating-linear-gradient(90deg, rgba(242, 193, 78, .14) 0 1px, transparent 1px 22px);
+}
+.haitu-fx-page .is-politics .haitu-fx-emblem { animation: haitu-fx-stamp 3s cubic-bezier(.5, 0, .3, 1.4) infinite; }
+@keyframes haitu-fx-stamp { 0%, 20% { transform: translateY(-14px) scale(1.18); opacity: .6; } 34% { transform: none; opacity: 1; } 100% { transform: none; } }
+.haitu-fx-page .is-politics .haitu-fx-stage-anim i:first-child {
+	position: absolute;
+	inset: 22%;
+	border: 2px solid rgba(255, 220, 130, .8);
+	border-radius: 10px;
+	animation: haitu-fx-ring 3s ease-out infinite;
+}
+@keyframes haitu-fx-ring { 0%, 32% { transform: scale(.7); opacity: 0; } 36% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* 技术：扫描线 + 故障闪烁 */
+.haitu-fx-page .is-tech .haitu-fx-stage-bg {
+	background:
+		repeating-linear-gradient(0deg, rgba(63, 224, 192, .1) 0 1px, transparent 1px 16px),
+		repeating-linear-gradient(90deg, rgba(63, 224, 192, .1) 0 1px, transparent 1px 16px);
+}
+.haitu-fx-page .is-tech .haitu-fx-stage-anim i:first-child {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 26%;
+	background: linear-gradient(180deg, transparent, rgba(63, 224, 192, .35), rgba(200, 255, 245, .9) 96%, transparent);
+	animation: haitu-fx-scan 2.4s linear infinite;
+}
+.haitu-fx-page .is-tech .haitu-fx-stage-anim i:nth-child(2), .haitu-fx-page .is-tech .haitu-fx-stage-anim i:nth-child(3) {
+	position: absolute;
+	left: 10%;
+	width: 50%;
+	height: 4px;
+	background: rgba(255, 70, 200, .7);
+	animation: haitu-fx-glitch 2.4s steps(1) infinite;
+}
+.haitu-fx-page .is-tech .haitu-fx-stage-anim i:nth-child(3) { left: 40%; background: rgba(63, 224, 255, .8); animation-delay: -1.1s; }
+@keyframes haitu-fx-scan { from { top: -26%; } to { top: 100%; } }
+@keyframes haitu-fx-glitch { 0%, 100% { top: 30%; opacity: 0; } 60% { top: 62%; opacity: 1; } 64% { top: 28%; opacity: .8; } 68% { opacity: 0; } }
+.haitu-fx-page .is-tech .haitu-fx-emblem { animation: haitu-fx-flicker 2.4s steps(1) infinite; }
+@keyframes haitu-fx-flicker { 0%, 58%, 66%, 100% { transform: none; opacity: 1; } 60% { transform: translateX(3px); opacity: .7; } 63% { transform: translateX(-2px); } }
+
+/* 特殊：萤火飞向灯火 */
+.haitu-fx-page .is-special .haitu-fx-emblem { animation: haitu-fx-sway 4s ease-in-out infinite; transform-origin: 50% 8%; }
+@keyframes haitu-fx-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.haitu-fx-page .is-special .haitu-fx-stage-anim i {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #b8fff6;
+	box-shadow: 0 0 10px #6ce8dc, 0 0 3px #fff;
+	animation: haitu-fx-firefly 3.6s ease-in infinite;
+	animation-delay: calc(var(--i) * -.6s);
+	--a: calc(var(--i) * 60deg);
+}
+@keyframes haitu-fx-firefly {
+	0% { transform: rotate(var(--a)) translateX(110px) scale(1); opacity: 0; }
+	20% { opacity: 1; }
+	90% { transform: rotate(calc(var(--a) + 70deg)) translateX(12px) scale(.5); opacity: .9; }
+	100% { transform: rotate(calc(var(--a) + 80deg)) translateX(0) scale(.2); opacity: 0; }
+}
+
+/* 点击试播：卡片自己闪一下 */
+.haitu-fx-page .haitu-fx-type.is-burst .haitu-fx-stage::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle, rgba(255, 255, 255, .85), color-mix(in srgb, var(--c) 60%, transparent) 35%, transparent 70%);
+	animation: haitu-fx-burst .9s ease-out forwards;
+	pointer-events: none;
+}
+@keyframes haitu-fx-burst { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* --- 特训图块 --- */
+.haitu-fx-page .haitu-fx-head.is-train { margin-top: 6px; }
+.haitu-fx-page .haitu-fx-filter { display: flex; gap: 6px; margin-left: auto; }
+.haitu-fx-page .haitu-fx-filter-chip {
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	color: #ffd76a;
+	border: 1px solid rgba(255, 215, 106, .35);
+	background: rgba(255, 215, 106, .06);
+	cursor: pointer;
+}
+.haitu-fx-page .haitu-fx-filter-chip.is-active { color: #1a0a33; background: #ffd76a; box-shadow: 0 0 12px rgba(255, 215, 106, .5); }
+.haitu-fx-page .haitu-fx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+.haitu-fx-page .haitu-fx-tile {
+	--s: #7ec8ff;
+	display: flex;
+	flex-direction: column;
+	border-radius: 14px;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--s) 50%, transparent);
+	background: rgba(10, 4, 30, .78);
+	cursor: pointer;
+	transition: transform .18s ease, box-shadow .18s ease;
+}
+.haitu-fx-page .haitu-fx-tile:hover { transform: translateY(-3px); box-shadow: 0 0 18px color-mix(in srgb, var(--s) 45%, transparent); }
+.haitu-fx-page .is-star-2 { --s: #b77bff; }
+.haitu-fx-page .is-star-3 { --s: #ff8bd8; }
+.haitu-fx-page .is-star-4 { --s: #ffd23f; }
+.haitu-fx-page .haitu-fx-tile.is-wudao, .haitu-fx-page .haitu-fx-detail-box.is-wudao { --s: #3fe0c0; }
+.haitu-fx-page .haitu-fx-tile-art {
+	height: 112px;
+	overflow: hidden;
+	background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--s) 35%, transparent), rgba(8, 3, 24, .95) 75%);
+}
+.haitu-fx-page .haitu-fx-tile-glyph {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	font-family: var(--hk-title, "HK Kuaile");
+	font-size: 64px;
+	color: color-mix(in srgb, var(--s) 70%, white);
+	opacity: .5;
+}
+.haitu-fx-page .haitu-fx-tile-portrait {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: 50% 18%;
+	-webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+	mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+.haitu-fx-page .haitu-fx-tile-stars {
+	position: absolute;
+	left: 8px;
+	top: 6px;
+	font-size: 14px;
+	letter-spacing: -1px;
+	color: #ffd23f;
+	text-shadow: 0 0 6px rgba(0, 0, 0, .9), 0 0 10px rgba(255, 210, 63, .6);
+}
+.haitu-fx-page .haitu-fx-tile-flag {
+	position: absolute;
+	right: 8px;
+	top: 6px;
+	padding: 1px 7px;
+	border-radius: 6px;
+	font-size: 11px;
+	color: #062a24;
+	background: #3fe0c0;
+}
+.haitu-fx-page .haitu-fx-tile-body { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 10px; }
+.haitu-fx-page .haitu-fx-tile-name { font-family: var(--hk-title, "HK Kuaile"); font-size: 18px; color: #fff; }
+.haitu-fx-page .haitu-fx-tile-flow { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.haitu-fx-page .haitu-fx-mini {
+	flex: 0 1 auto;
+	min-width: 0;
+	padding: 2px 7px;
+	border-radius: 6px;
+	font-size: 11px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: rgba(243, 236, 255, .75);
+	background: rgba(255, 255, 255, .07);
+}
+.haitu-fx-page .haitu-fx-mini.is-to { color: #1a0a33; background: var(--s); font-weight: 600; }
+.haitu-fx-page .haitu-fx-mini-arrow, .haitu-fx-page .haitu-fx-detail-arrow {
+	flex: none;
+	width: 14px;
+	height: 10px;
+	background: var(--s);
+	clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
+}
+
+/* --- 详情弹窗 --- */
+.haitu-fx-page .haitu-fx-detail {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	display: grid;
+	place-items: center;
+	background: rgba(6, 2, 20, .66);
+	backdrop-filter: blur(4px);
+}
+.haitu-fx-page .haitu-fx-detail-box {
+	--s: #7ec8ff;
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	width: min(820px, 92vw);
+	max-height: 82vh;
+	border-radius: 20px;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--s) 60%, transparent);
+	background: linear-gradient(160deg, #1d0a4a, #0e0428);
+	box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 30px color-mix(in srgb, var(--s) 30%, transparent);
+	animation: haitu-fx-pop .22s ease-out;
+}
+@keyframes haitu-fx-pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.haitu-fx-page .haitu-fx-detail-art { min-height: 300px; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--s) 35%, transparent), rgba(8, 3, 24, .95) 75%); }
+.haitu-fx-page .haitu-fx-detail-art .haitu-fx-tile-glyph { font-size: 110px; }
+.haitu-fx-page .haitu-fx-detail-art .haitu-fx-tile-portrait { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.haitu-fx-page .haitu-fx-detail-stars { position: absolute; left: 14px; bottom: 12px; font-size: 22px; color: #ffd23f; text-shadow: 0 0 10px rgba(255, 210, 63, .7); }
+.haitu-fx-page .haitu-fx-detail-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; overflow: auto; }
+.haitu-fx-page .haitu-fx-detail-title { display: flex; align-items: center; gap: 10px; padding-right: 30px; }
+.haitu-fx-page .haitu-fx-detail-name { font-family: var(--hk-title, "HK Kuaile"); font-size: 26px; color: #fff; }
+.haitu-fx-page .haitu-fx-badge { padding: 2px 9px; border-radius: 999px; font-size: 12px; color: #1a0a33; background: var(--s); }
+.haitu-fx-page .haitu-fx-detail-owner { font-size: 12px; color: rgba(243, 236, 255, .55); }
+.haitu-fx-page .haitu-fx-detail-cond { padding: 8px 12px; border-radius: 10px; font-size: 13px; color: #ffe9a8; background: rgba(255, 215, 106, .08); border-left: 3px solid #ffd76a; }
+.haitu-fx-page .haitu-fx-detail-flow { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); align-items: start; gap: 10px; }
+.haitu-fx-page .haitu-fx-detail-arrow { margin-top: 14px; width: 18px; height: 14px; }
+.haitu-fx-page .haitu-fx-detail-col { display: flex; flex-direction: column; gap: 8px; }
+.haitu-fx-page .haitu-fx-skill { padding: 9px 11px; border-radius: 10px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+.haitu-fx-page .is-to .haitu-fx-skill { background: color-mix(in srgb, var(--s) 12%, transparent); border-color: color-mix(in srgb, var(--s) 45%, transparent); }
+.haitu-fx-page .haitu-fx-skill-name { font-weight: 700; font-size: 14px; color: #fff; }
+.haitu-fx-page .is-to .haitu-fx-skill-name { color: color-mix(in srgb, var(--s) 60%, white); }
+.haitu-fx-page .haitu-fx-skill-desc { margin-top: 4px; font-size: 12px; line-height: 1.6; color: rgba(243, 236, 255, .72); }
+.haitu-fx-page .haitu-fx-detail-close {
+	position: absolute;
+	right: 12px;
+	top: 10px;
+	z-index: 2;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-size: 20px;
+	line-height: 1;
+	color: #fff;
+	background: rgba(255, 255, 255, .1);
+	cursor: pointer;
+}
+.haitu-fx-page .haitu-fx-detail-box { position: relative; }
+.haitu-fx-page .haitu-fx-detail-close:hover { background: rgba(255, 139, 216, .35); }
+
+@media (max-width: 1100px) {
+	.haitu-fx-page .haitu-fx-types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.haitu-fx-page .haitu-fx-detail-box { grid-template-columns: 1fr; }
+	.haitu-fx-page .haitu-fx-detail-art { min-height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.haitu-fx-page .haitu-fx-stage *, .haitu-fx-page .haitu-fx-emblem { animation: none !important; }
+}
+
+/* ===== 商城：横幅 + 分区标签 + 统一卡片 ===== */
+.hs-page :where(div, img, button, span, b) { position: relative; box-sizing: border-box; transition: none; }
+body.hk-neon .haitu-gallery-shop-page.hs-page, .haitu-gallery-shop-page.hs-page {
+	display: flex !important;
+	flex-direction: column;
+	gap: 14px !important;
+	width: min(100%, 1400px) !important;
+	padding-bottom: 24px;
+}
+.hs-page .hs-hero {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	min-height: 132px;
+	padding: 14px 28px;
+	border-radius: 22px;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 15% 50%, rgba(255, 210, 63, .28), transparent 45%),
+		linear-gradient(100deg, #3a0d6a, #22075a 45%, #0d1a5a);
+	border: 1px solid rgba(255, 210, 63, .35);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, .4), inset 0 0 40px rgba(255, 79, 192, .15);
+}
+.hs-page .hs-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .14) 50%, transparent 60%);
+	transform: translateX(-100%);
+	animation: hs-sweep 5s ease-in-out infinite;
+	pointer-events: none;
+}
+@keyframes hs-sweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.hs-page .hs-hero-coins { position: absolute; inset: 0; pointer-events: none; }
+.hs-page .hs-hero-coins img { position: absolute; bottom: -30px; width: 22px; height: 22px; object-fit: contain; opacity: 0; animation: hs-coin 7s linear infinite; }
+@keyframes hs-coin { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .85; } 100% { transform: translateY(-190px) rotate(240deg); opacity: 0; } }
+.hs-page .hs-hero-stall { width: 150px; height: 125px; flex: none; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); animation: hs-bob 4s ease-in-out infinite; }
+@keyframes hs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.hs-page .hs-hero-kicker { font-family: "HK Future", sans-serif; font-size: 12px; letter-spacing: .35em; color: #ffd23f; }
+.hs-page .hs-hero-title { font-family: var(--hk-title, "HK Kuaile"); font-size: 34px; color: #fff; text-shadow: 0 0 16px rgba(255, 79, 192, .7); }
+.hs-page .hs-hero-line { margin-top: 4px; font-size: 13px; color: rgba(255, 235, 255, .75); }
+body.hk-neon .hs-page .hs-notice, .hs-page .hs-notice {
+	align-self: center;
+	padding: 6px 18px;
+	border-radius: 999px;
+	font-size: 13px;
+	animation: hs-notice .4s ease-out;
+}
+@keyframes hs-notice { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* 标签 */
+.hs-page .hs-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.hs-page .hs-tab {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 18px 8px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(185, 140, 255, .4);
+	background: rgba(34, 10, 74, .75);
+	color: #e8dcff;
+	font-size: 15px;
+	cursor: pointer;
+	transition: transform .15s ease, background .15s ease !important;
+}
+.hs-page .hs-tab img { width: 24px; height: 24px; object-fit: contain; }
+.hs-page .hs-tab:hover { transform: translateY(-2px); background: rgba(80, 30, 140, .85); }
+.hs-page .hs-tab.is-active { color: #1a0633; background: linear-gradient(180deg, #ffe27a, #ffb83f); border-color: transparent; box-shadow: 0 0 16px rgba(255, 210, 63, .55); }
+.hs-page .hs-section { display: none; flex-direction: column; gap: 12px; animation: hs-in .25s ease-out; }
+.hs-page .hs-section.is-active { display: flex; }
+@keyframes hs-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.hs-page .hs-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hs-page .hs-section-title { font-family: var(--hk-title, "HK Kuaile"); font-size: 22px; color: #ffd23f; text-shadow: 0 0 10px rgba(255, 210, 63, .55); }
+body.hk-neon .hs-page .hs-wallet, .hs-page .hs-wallet {
+	position: relative !important;
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	margin: 0 !important;
+	padding: 4px 14px 4px 6px !important;
+	border-radius: 999px !important;
+	background: rgba(0, 0, 0, .35) !important;
+	border: 1px solid rgba(255, 210, 63, .4) !important;
+	color: #ffe27a;
+	font-weight: 700;
+	inset: auto !important;
+}
+.hs-page .hs-wallet img { width: 24px !important; height: 24px !important; object-fit: contain; }
+
+/* 价格 / 按钮 */
+.hs-page .hs-price { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 3px; border-radius: 999px; background: rgba(0, 0, 0, .4); border: 1px solid rgba(255, 210, 63, .3); }
+.hs-page .hs-price img { width: 20px; height: 20px; object-fit: contain; }
+.hs-page .hs-price b { font-family: "HK Future", sans-serif; font-size: 14px; color: #ffe27a; }
+.hs-page .hs-price.is-wallet { padding: 4px 14px 4px 6px; }
+.hs-page .hs-buy {
+	padding: 6px 16px;
+	border-radius: 999px;
+	border: 0;
+	font-size: 13px;
+	font-weight: 700;
+	color: #1a0633;
+	background: linear-gradient(180deg, #7dffe0, #36e2ff);
+	box-shadow: 0 0 12px rgba(54, 226, 255, .45);
+	cursor: pointer;
+}
+.hs-page .hs-buy:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.hs-page .hs-buy:disabled { color: rgba(232, 220, 255, .55); background: rgba(255, 255, 255, .08); box-shadow: none; cursor: default; }
+.hs-page .hs-buy-big {
+	align-self: center;
+	padding: 12px 34px;
+	border-radius: 16px;
+	border: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #1a0633;
+	background: linear-gradient(180deg, #ffe27a, #ffb83f);
+	box-shadow: 0 0 18px rgba(255, 210, 63, .5);
+	cursor: pointer;
+}
+.hs-page .hs-buy-big:disabled { color: rgba(232, 220, 255, .55); background: rgba(255, 255, 255, .08); box-shadow: none; }
+
+/* 品质色 */
+.hs-page .is-common { --r: #b9c3d6; }
+.hs-page .is-rare { --r: #4fb3ff; }
+.hs-page .is-epic { --r: #c86bff; }
+.hs-page .is-legend { --r: #ffb83f; }
+.hs-page .is-item { --r: #36e2ff; }
+
+/* 雇佣兵：四列 */
+body.hk-neon .hs-page .hs-camp, .hs-page .hs-camp {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	gap: 12px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.hs-page .hs-lane {
+	--r: #b9c3d6;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	border-radius: 16px;
+	border: 1px solid color-mix(in srgb, var(--r) 45%, transparent);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--r) 16%, transparent), rgba(14, 4, 36, .9) 40%);
+}
+.hs-page .hs-lane.is-legend::before {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border-radius: 16px;
+	padding: 1px;
+	background: conic-gradient(from var(--hs-a, 0deg), transparent 0 70%, #ffe27a 85%, transparent 100%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	animation: hs-spin 4s linear infinite;
+	pointer-events: none;
+}
+@property --hs-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes hs-spin { to { --hs-a: 360deg; } }
+.hs-page .hs-lane-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.hs-page .hs-lane-name { font-family: var(--hk-title, "HK Kuaile"); font-size: 20px; color: var(--r); text-shadow: 0 0 10px color-mix(in srgb, var(--r) 60%, transparent); }
+.hs-page .hs-lane-list { display: flex; flex-direction: column; gap: 6px; }
+body.hk-neon .hs-page .hs-merc, .hs-page .hs-merc {
+	display: grid !important;
+	grid-template-columns: 58px minmax(0, 1fr) !important;
+	align-items: center;
+	gap: 10px;
+	width: auto !important;
+	height: 76px !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 6px !important;
+	border-radius: 12px !important;
+	border: 1px solid rgba(255, 255, 255, .08) !important;
+	background: rgba(255, 255, 255, .04) !important;
+	box-shadow: none !important;
+	transition: transform .15s ease, background .15s ease !important;
+}
+body.hk-neon .hs-page .hs-merc:hover, .hs-page .hs-merc:hover { transform: translateX(3px); background: color-mix(in srgb, var(--r) 14%, transparent) !important; border-color: color-mix(in srgb, var(--r) 55%, transparent) !important; }
+.hs-page .hs-merc-portrait {
+	width: 58px;
+	height: 64px;
+	border-radius: 9px;
+	background-color: rgba(0, 0, 0, .4);
+	background-size: cover;
+	background-position: 50% 15%;
+	border: 2px solid color-mix(in srgb, var(--r) 70%, transparent);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--r) 35%, transparent);
+}
+.hs-page .hs-merc-body { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.hs-page .hs-merc-name { max-width: 100%; font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs-page .hs-merc .hs-buy { padding: 3px 12px; font-size: 12px; }
+.hs-page .hs-merc.is-hired { opacity: .55; }
+.hs-page .hs-merc.is-hired .hs-merc-portrait { filter: grayscale(.8); }
+.hs-page .hs-merc.is-empty .hs-merc-portrait { border-style: dashed; }
+
+/* 通用卡片 */
+.hs-page .hs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.hs-page .hs-grid.is-wide { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+body.hk-neon .hs-page .hs-card, .hs-page .hs-card {
+	--r: #36e2ff;
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 14px 14px 12px !important;
+	border-radius: 18px !important;
+	border: 1px solid color-mix(in srgb, var(--r) 40%, transparent) !important;
+	background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--r) 18%, transparent), transparent 60%), linear-gradient(180deg, rgba(34, 10, 74, .9), rgba(14, 4, 36, .95)) !important;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, .3) !important;
+	overflow: hidden;
+	transition: transform .18s ease, box-shadow .18s ease !important;
+}
+body.hk-neon .hs-page .hs-card:hover, .hs-page .hs-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0, 0, 0, .4), 0 0 18px color-mix(in srgb, var(--r) 45%, transparent) !important; }
+.hs-page .hs-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .12) 50%, transparent 65%);
+	transform: translateX(-120%);
+	pointer-events: none;
+}
+.hs-page .hs-card:hover::after { animation: hs-shine .8s ease-out; }
+@keyframes hs-shine { to { transform: translateX(120%); } }
+.hs-page .hs-card.is-feature { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.hs-page .hs-card.is-feature .hs-card-body { flex: 1; align-items: flex-start; text-align: left; }
+.hs-page .hs-card.is-feature .hs-card-foot { width: 100%; }
+.hs-page .hs-pedestal { width: 96px; height: 96px; flex: none; display: grid; place-items: center; }
+.hs-page .hs-pedestal-glow {
+	position: absolute;
+	inset: 6px;
+	border-radius: 50%;
+	background: radial-gradient(circle, color-mix(in srgb, var(--r) 55%, transparent), transparent 68%);
+	animation: hs-pulse 3s ease-in-out infinite;
+}
+.hs-page .hs-pedestal::after {
+	content: "";
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: 2px;
+	height: 10px;
+	border-radius: 50%;
+	background: radial-gradient(ellipse, rgba(0, 0, 0, .55), transparent 70%);
+}
+@keyframes hs-pulse { 0%, 100% { transform: scale(.92); opacity: .7; } 50% { transform: scale(1.05); opacity: 1; } }
+body.hk-neon .hs-page .hs-pedestal-icon, .hs-page .hs-pedestal-icon {
+	width: 68px !important;
+	height: 68px !important;
+	max-width: none !important;
+	object-fit: contain;
+	border-radius: 14px;
+	filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5));
+	animation: hs-bob 3.6s ease-in-out infinite;
+}
+.hs-page .hs-card:hover .hs-pedestal-icon { animation-duration: 1.2s; }
+.hs-page .hs-card-body { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; width: 100%; }
+.hs-page .hs-card-name { font-size: 16px; font-weight: 700; color: #fff; }
+.hs-page .hs-card-desc {
+	font-size: 12px;
+	line-height: 1.5;
+	color: rgba(232, 220, 255, .7);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.hs-page .hs-stock { padding: 1px 9px; border-radius: 999px; font-size: 11px; color: color-mix(in srgb, var(--r) 70%, white); background: color-mix(in srgb, var(--r) 14%, transparent); }
+.hs-page .hs-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, .1); }
+.hs-page .hs-meter { width: 100%; height: 18px; border-radius: 9px; overflow: hidden; background: rgba(0, 0, 0, .35); }
+.hs-page .hs-meter-bar { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ff4fc0, #36e2ff); }
+.hs-page .hs-meter-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: #fff; text-shadow: 0 1px 2px #000; }
+
+/* 碎片兑换 */
+.hs-page .hs-rates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hs-page .hs-rate {
+	--r: #b9c3d6;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 10px;
+	border-radius: 16px;
+	border: 1px solid color-mix(in srgb, var(--r) 45%, transparent);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--r) 18%, transparent), rgba(14, 4, 36, .9));
+}
+.hs-page .hs-rate-name { font-family: var(--hk-title, "HK Kuaile"); font-size: 20px; color: var(--r); }
+.hs-page .hs-rate-flow { display: flex; align-items: center; gap: 8px; }
+.hs-page .hs-shard {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 44px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #1a0633;
+	background: linear-gradient(160deg, #fff, var(--r));
+	clip-path: polygon(50% 0, 100% 30%, 82% 100%, 18% 100%, 0 30%);
+	animation: hs-bob 3s ease-in-out infinite;
+}
+.hs-page .hs-rate-arrow { width: 18px; height: 12px; background: var(--r); clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%); }
+
+@media (max-width: 1100px) {
+	body.hk-neon .hs-page .hs-camp, .hs-page .hs-camp { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+	.hs-page .hs-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hs-page *, .hs-page *::before, .hs-page *::after { animation: none !important; }
+}
+.hs-page .hs-hero-feature {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-left: auto;
+	padding: 8px 18px 8px 8px;
+	border-radius: 18px;
+	background: rgba(0, 0, 0, .3);
+	border: 1px solid rgba(255, 184, 63, .55);
+	cursor: pointer;
+	z-index: 1;
+}
+.hs-page .hs-hero-feature:hover { background: rgba(255, 184, 63, .15); }
+.hs-page .hs-hero-feature-rays {
+	position: absolute;
+	left: 8px;
+	top: 50%;
+	width: 150px;
+	height: 150px;
+	margin: -75px 0 0 -30px;
+	background: repeating-conic-gradient(rgba(255, 210, 63, .35) 0 8deg, transparent 8deg 24deg);
+	-webkit-mask: radial-gradient(circle, #000 20%, transparent 68%);
+	mask: radial-gradient(circle, #000 20%, transparent 68%);
+	animation: hs-rays 18s linear infinite;
+	pointer-events: none;
+}
+@keyframes hs-rays { to { transform: rotate(360deg); } }
+.hs-page .hs-hero-feature-art {
+	width: 84px;
+	height: 100px;
+	border-radius: 12px;
+	background-size: cover;
+	background-position: 50% 15%;
+	border: 2px solid #ffb83f;
+	box-shadow: 0 0 16px rgba(255, 184, 63, .6);
+}
+.hs-page .hs-hero-feature-info { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.hs-page .hs-hero-feature-tag { padding: 1px 9px; border-radius: 999px; font-size: 11px; color: #1a0633; background: #ffb83f; }
+.hs-page .hs-hero-feature-name { font-family: var(--hk-title, "HK Kuaile"); font-size: 22px; color: #fff; }
+.hs-page .hs-card.is-feature { flex-wrap: wrap; justify-content: flex-start; }
+.hs-page .hs-card.is-feature .hs-pedestal { width: 120px; height: 120px; }
+body.hk-neon .hs-page .hs-card.is-feature .hs-pedestal-icon, .hs-page .hs-card.is-feature .hs-pedestal-icon { width: 92px !important; height: 92px !important; }
+.hs-page .hs-card.is-feature .hs-card-body { flex: 1 1 160px; width: auto; }
+@media (max-width: 1100px) {
+	.hs-page .hs-hero { min-height: 92px; padding: 8px 16px; }
+	.hs-page .hs-hero-stall { width: 96px; height: 80px; }
+	.hs-page .hs-hero-title { font-size: 24px; }
+	.hs-page .hs-hero-feature-art { width: 56px; height: 66px; }
+	.hs-page .hs-hero-feature-rays { display: none; }
+}
+body.hk-neon .hs-page .hs-card.is-feature, .hs-page .hs-card.is-feature {
+	display: grid !important;
+	grid-template-columns: 120px minmax(0, 1fr);
+	align-items: center;
+	column-gap: 16px;
+}
+.hs-page .hs-card.is-feature .hs-card-foot { grid-column: 1 / -1; }
+.hs-page .hs-card.is-feature .hs-card-body { align-items: flex-start; gap: 8px; }
+.hs-page .hs-card.is-feature .hs-card-name { font-size: 20px; }
+
+/* ===== 抽卡结果：一屏看全 + 舞台特效 ===== */
+.haitu-draw-result-overlay.hdr {
+	--cw: min(16.5vw, calc(((100vh - 230px) / 2 - 62px) / 1.36));
+	--hdr-c: #b77bff;
+}
+.haitu-draw-result-overlay.hdr.hdr-best-legend { --hdr-c: #ffb83f; }
+.haitu-draw-result-overlay.hdr.hdr-best-epic { --hdr-c: #c86bff; }
+.haitu-draw-result-overlay.hdr.hdr-best-rare { --hdr-c: #4fb3ff; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-panel {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--hdr-c) 30%, transparent), transparent 62%),
+		radial-gradient(ellipse at 50% 120%, rgba(54, 226, 255, .2), transparent 55%),
+		#0b0222 !important;
+}
+.haitu-draw-result-overlay.hdr .hdr-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.haitu-draw-result-overlay.hdr .hdr-rays {
+	position: absolute;
+	left: 50%;
+	top: 55%;
+	width: 160vmax;
+	height: 160vmax;
+	margin: -80vmax 0 0 -80vmax;
+	background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--hdr-c) 22%, transparent) 0 6deg, transparent 6deg 18deg);
+	-webkit-mask: radial-gradient(circle, #000 0, transparent 45%);
+	mask: radial-gradient(circle, #000 0, transparent 45%);
+	animation: hdr-spin 40s linear infinite;
+}
+@keyframes hdr-spin { to { transform: rotate(360deg); } }
+.haitu-draw-result-overlay.hdr .hdr-emblem {
+	position: absolute;
+	left: 50%;
+	top: 55%;
+	width: min(60vh, 520px);
+	height: min(60vh, 520px);
+	transform: translate(-50%, -50%);
+	opacity: .07;
+	animation: hdr-breathe 6s ease-in-out infinite;
+}
+@keyframes hdr-breathe { 0%, 100% { opacity: .05; } 50% { opacity: .11; } }
+.haitu-draw-result-overlay.hdr .hdr-stars i {
+	position: absolute;
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 6px var(--hdr-c);
+	animation: hdr-twinkle 3s ease-in-out infinite;
+}
+@keyframes hdr-twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.4); } }
+
+/* 头部 */
+.haitu-draw-result-overlay.hdr .haitu-draw-result-header {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+	padding: 14px 28px !important;
+	border-bottom: 1px solid color-mix(in srgb, var(--hdr-c) 45%, transparent) !important;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--hdr-c) 28%, transparent), rgba(10, 2, 30, .6) 60%, transparent) !important;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-title { text-shadow: 0 0 16px var(--hdr-c), 0 2px 3px #000 !important; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-summary { margin: 0 !important; }
+.haitu-draw-result-overlay.hdr .hdr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.haitu-draw-result-overlay.hdr .hdr-chip {
+	--k: #b9c3d6;
+	display: inline-block;
+	padding: 3px 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #120430;
+	background: var(--k);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--k) 60%, transparent);
+	animation: hdr-pop .4s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.haitu-draw-result-overlay.hdr .hdr-chip.is-legend { --k: #ffb83f; }
+.haitu-draw-result-overlay.hdr .hdr-chip.is-epic { --k: #d58bff; }
+.haitu-draw-result-overlay.hdr .hdr-chip.is-rare { --k: #6cc2ff; }
+.haitu-draw-result-overlay.hdr .hdr-chip.is-orb { --k: #7dff9c; }
+.haitu-draw-result-overlay.hdr .hdr-chip.is-new { --k: #ff6fb5; }
+@keyframes hdr-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 网格：两行五列放得下 */
+.haitu-draw-result-overlay.hdr .haitu-draw-result-grid {
+	position: relative;
+	z-index: 1;
+	grid-template-columns: repeat(5, var(--cw)) !important;
+	justify-content: center !important;
+	align-content: center !important;
+	gap: 14px 16px !important;
+	padding: 14px 20px !important;
+	overflow: auto;
+	perspective: 1200px;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-grid-single {
+	--cw: min(300px, calc((100vh - 260px) / 1.36));
+	grid-template-columns: var(--cw) !important;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card {
+	--r: #b9c3d6;
+	position: relative;
+	width: var(--cw);
+	padding: 6px 6px 8px !important;
+	border: 1px solid color-mix(in srgb, var(--r) 55%, transparent) !important;
+	border-radius: 14px !important;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--r) 22%, transparent), rgba(10, 2, 30, .92) 55%) !important;
+	box-shadow: 0 10px 22px rgba(0, 0, 0, .45), 0 0 14px color-mix(in srgb, var(--r) 30%, transparent) !important;
+	animation: hdr-flip .55s cubic-bezier(.2, .8, .3, 1.15) both !important;
+	animation-delay: calc(var(--i, 0) * 85ms) !important;
+	transform-style: preserve-3d;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card-rare { --r: #4fb3ff; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card-epic { --r: #c86bff; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card-legend { --r: #ffb83f; }
+@keyframes hdr-flip {
+	0% { opacity: 0; transform: rotateY(-100deg) translateY(30px) scale(.8); }
+	60% { opacity: 1; }
+	100% { opacity: 1; transform: none; }
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card:hover { transform: translateY(-4px) !important; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-portrait {
+	position: relative !important;
+	border-radius: 10px !important;
+	border: 1px solid color-mix(in srgb, var(--r) 70%, transparent) !important;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-name { margin-top: 6px !important; font-size: clamp(13px, calc(var(--cw) / 11), 19px) !important; color: #fff !important; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-metadata { margin-top: 2px !important; color: rgba(232, 220, 255, .65) !important; }
+.haitu-draw-result-overlay.hdr .haitu-draw-duplicate-title { font-size: clamp(11px, calc(var(--cw) / 14), 15px) !important; }
+.haitu-draw-result-overlay.hdr .haitu-draw-duplicate-meta { font-size: clamp(9px, calc(var(--cw) / 18), 12px) !important; }
+.haitu-draw-result-overlay.hdr .hdr-orb .haitu-draw-result-portrait img { width: 46% !important; height: auto !important; animation: hdr-float 3s ease-in-out infinite; }
+@keyframes hdr-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* 史诗 / 传说：光环 + 扫光 */
+.haitu-draw-result-overlay.hdr .hdr-ring {
+	position: absolute !important;
+	inset: -3px !important;
+	width: auto !important;
+	height: auto !important;
+	border-radius: 16px;
+	padding: 2px;
+	background: conic-gradient(from var(--hdr-a, 0deg), transparent 0 60%, var(--r) 80%, #fff 88%, transparent 100%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	animation: hdr-ring 2.6s linear infinite;
+	pointer-events: none;
+}
+@property --hdr-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes hdr-ring { to { --hdr-a: 360deg; } }
+.haitu-draw-result-overlay.hdr .hdr-shine {
+	position: absolute !important;
+	inset: 0 !important;
+	width: auto !important;
+	height: auto !important;
+	z-index: 3;
+	background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+	transform: translateX(-120%) !important;
+	animation: hdr-shine 3.2s ease-in-out infinite;
+	animation-delay: calc(var(--i, 0) * 85ms + .6s);
+	pointer-events: none;
+}
+@keyframes hdr-shine { 0% { transform: translateX(-120%); } 40%, 100% { transform: translateX(120%); } }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card-legend {
+	box-shadow: 0 10px 22px rgba(0, 0, 0, .45), 0 0 26px rgba(255, 184, 63, .55) !important;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-card-legend::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 40%;
+	width: 180%;
+	height: 180%;
+	transform: translate(-50%, -50%);
+	background: radial-gradient(circle, rgba(255, 210, 90, .35), transparent 60%);
+	z-index: -1;
+	animation: hdr-breathe-glow 2.4s ease-in-out infinite;
+	pointer-events: none;
+}
+@keyframes hdr-breathe-glow { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* 收下按钮 */
+.haitu-draw-result-overlay.hdr .haitu-draw-result-confirm {
+	position: relative;
+	z-index: 1;
+	margin: 6px 0 16px !important;
+	padding: 10px 46px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	font-family: var(--hk-title, "HK Kuaile") !important;
+	font-size: 18px !important;
+	color: #1a0633 !important;
+	background: linear-gradient(180deg, #ffe27a, #ffb83f) !important;
+	box-shadow: 0 0 22px rgba(255, 184, 63, .55) !important;
+	animation: hdr-pop .4s ease-out both;
+	animation-delay: calc(10 * 85ms + .2s);
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-confirm:hover { filter: brightness(1.1); }
+@media (prefers-reduced-motion: reduce) {
+	.haitu-draw-result-overlay.hdr *, .haitu-draw-result-overlay.hdr *::before { animation: none !important; }
+}
+.haitu-draw-result-overlay.hdr :is(.haitu-draw-result-new-tag, .haitu-draw-result-rarity, .haitu-draw-result-up-tag) {
+	font-size: clamp(8px, calc(var(--cw) / 17), 12px) !important;
+	padding: 1px clamp(3px, calc(var(--cw) / 40), 8px) !important;
+	line-height: 1.4 !important;
+	top: 4px !important;
+}
+.haitu-draw-result-overlay.hdr .haitu-draw-result-new-tag { left: 4px !important; }
+.haitu-draw-result-overlay.hdr .haitu-draw-result-rarity { right: 4px !important; }
+.haitu-draw-result-overlay.hdr .hdr-rays { opacity: .75; }

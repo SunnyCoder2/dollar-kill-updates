@@ -1,0 +1,335 @@
+/* 美元杀 · 图书馆（书墙 + 书籍详情） */
+.haitu-library-hall :where(div, img, button, span, i, b, small) { position: relative; box-sizing: border-box; transition: none; margin: 0; }
+.haitu-library-hall {
+	position: fixed;
+	inset: 0;
+	z-index: 100090;
+	display: flex;
+	color: #f6ead2;
+	font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+	background: #0d0716;
+}
+.haitu-library-hall button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.haitu-library-hall .hl-room {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 30% 0%, rgba(255, 196, 110, .18), transparent 50%),
+		radial-gradient(ellipse at 100% 100%, rgba(140, 90, 255, .22), transparent 55%),
+		linear-gradient(180deg, #1c0f2a, #140a1f 55%, #0d0716);
+}
+
+/* --- 氛围 --- */
+.haitu-library-hall .hl-ambience { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.haitu-library-hall .hl-window {
+	position: absolute;
+	top: -10%;
+	width: 34%;
+	height: 120%;
+	background: linear-gradient(180deg, rgba(255, 220, 150, .16), rgba(255, 220, 150, 0) 70%);
+	transform: skewX(-18deg);
+	filter: blur(2px);
+	animation: hl-ray 9s ease-in-out infinite;
+}
+.haitu-library-hall .hl-window.is-left { left: 6%; }
+.haitu-library-hall .hl-window.is-right { left: 46%; width: 18%; opacity: .6; animation-delay: -4s; }
+@keyframes hl-ray { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.haitu-library-hall .hl-dust i {
+	position: absolute;
+	bottom: -10px;
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: #ffe2a6;
+	box-shadow: 0 0 6px #ffcf6a;
+	opacity: 0;
+	animation: hl-dust 11s linear infinite;
+}
+@keyframes hl-dust {
+	0% { transform: translate(0, 0); opacity: 0; }
+	15% { opacity: .8; }
+	100% { transform: translate(40px, -100vh); opacity: 0; }
+}
+
+/* --- 顶栏 --- */
+.haitu-library-hall .hl-top {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 14px 22px 10px;
+	z-index: 2;
+}
+.haitu-library-hall .hl-brand { display: flex; align-items: center; gap: 10px; }
+.haitu-library-hall .hl-emblem { width: 64px; height: 52px; filter: drop-shadow(0 0 10px rgba(255, 210, 120, .45)); animation: hl-float 5s ease-in-out infinite; }
+@keyframes hl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.haitu-library-hall .hl-kicker { font-family: "HK Future", sans-serif; font-size: 11px; letter-spacing: .3em; color: #ffcf6a; }
+.haitu-library-hall .hl-title { font-family: "HK Kuaile", "Microsoft YaHei", sans-serif; font-size: 30px; line-height: 1.1; color: #fff3da; text-shadow: 0 0 14px rgba(255, 190, 90, .5); }
+.haitu-library-hall .hl-tabs { display: flex; gap: 6px; margin-left: 16px; flex-wrap: wrap; }
+.haitu-library-hall .hl-tab {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: rgba(255, 230, 190, .07);
+	border: 1px solid rgba(255, 210, 140, .22);
+	color: #f2dcb4;
+	font-size: 14px;
+}
+.haitu-library-hall .hl-tab small { font-size: 11px; opacity: .65; }
+.haitu-library-hall .hl-tab:hover { background: rgba(255, 210, 140, .16); }
+.haitu-library-hall .hl-tab.is-active { background: linear-gradient(180deg, #ffd88a, #e9a443); color: #2a1406; border-color: transparent; box-shadow: 0 0 14px rgba(255, 190, 90, .45); }
+.haitu-library-hall .hl-wallet {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	padding: 4px 14px 4px 6px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, .35);
+	border: 1px solid rgba(255, 210, 120, .35);
+}
+.haitu-library-hall .hl-wallet img { width: 26px; height: 26px; object-fit: contain; }
+.haitu-library-hall .hl-wallet b { font-family: "HK Future", sans-serif; font-size: 15px; color: #ffe08a; }
+.haitu-library-hall .hl-close {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	font-size: 24px;
+	line-height: 1;
+	background: rgba(255, 255, 255, .08) !important;
+	border: 1px solid rgba(255, 210, 140, .4) !important;
+}
+.haitu-library-hall .hl-close:hover { background: rgba(255, 120, 120, .3) !important; }
+
+/* --- 主体 --- */
+.haitu-library-hall .hl-body {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+	gap: 18px;
+	padding: 4px 22px 20px;
+	z-index: 1;
+}
+
+/* --- 书架 --- */
+.haitu-library-hall .hl-shelves {
+	min-height: 0;
+	overflow-y: auto;
+	padding: 10px 18px 18px;
+	border-radius: 18px;
+	background:
+		linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 6%, transparent 94%, rgba(0, 0, 0, .35)),
+		repeating-linear-gradient(90deg, #3a2214 0 120px, #352013 120px 240px);
+	border: 6px solid #4a2c18;
+	box-shadow: inset 0 0 40px rgba(0, 0, 0, .7), 0 20px 40px rgba(0, 0, 0, .45);
+}
+.haitu-library-hall .hl-shelves::-webkit-scrollbar { width: 8px; }
+.haitu-library-hall .hl-shelves::-webkit-scrollbar-thumb { background: rgba(255, 210, 140, .3); border-radius: 4px; }
+.haitu-library-hall .hl-shelf { padding-top: 18px; }
+.haitu-library-hall .hl-shelf-label {
+	position: absolute;
+	right: 10px;
+	top: 6px;
+	z-index: 2;
+	padding: 2px 12px;
+	border-radius: 4px;
+	font-size: 12px;
+	letter-spacing: .2em;
+	color: #3a2208;
+	background: linear-gradient(180deg, #f1d79c, #c9a15a);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+}
+.haitu-library-hall .hl-shelf-row {
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	height: 190px;
+	padding: 0 14px;
+}
+.haitu-library-hall .hl-plank {
+	height: 18px;
+	margin: 0 -10px;
+	border-radius: 3px;
+	background: linear-gradient(180deg, #8a5a32, #5c3a1e 60%, #3a2210);
+	box-shadow: 0 10px 16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 220, 170, .35);
+}
+
+/* 书脊 */
+.haitu-library-hall .hl-spine {
+	flex: none;
+	width: var(--w, 40px);
+	height: var(--h, 85%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 10px 0 !important;
+	border-radius: 3px 3px 1px 1px;
+	background:
+		linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .14) 30%, rgba(0, 0, 0, .05) 55%, rgba(0, 0, 0, .4)),
+		var(--c);
+	box-shadow: 2px 0 3px rgba(0, 0, 0, .45);
+	transform-origin: 50% 100%;
+	transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+}
+.haitu-library-hall .hl-spine:hover { transform: translateY(-8px); filter: brightness(1.12); }
+.haitu-library-hall .hl-spine.is-selected { transform: translateY(-16px); box-shadow: 0 0 18px rgba(255, 210, 120, .75), 2px 0 3px rgba(0, 0, 0, .45); filter: brightness(1.18); }
+.haitu-library-hall .hl-spine-band { display: block; width: 100%; height: 5px; background: rgba(255, 220, 150, .7); box-shadow: 0 6px 0 rgba(255, 220, 150, .35); }
+.haitu-library-hall .hl-spine-band.is-bottom { margin-top: auto; box-shadow: 0 -6px 0 rgba(255, 220, 150, .35); }
+.haitu-library-hall .hl-spine-title {
+	margin-top: 14px;
+	padding: 6px 2px;
+	writing-mode: vertical-rl;
+	letter-spacing: .12em;
+	font-size: 14px;
+	font-weight: 700;
+	color: #2b1a0a;
+	background: #f3e6c6;
+	border-radius: 2px;
+	max-height: 68%;
+	overflow: hidden;
+}
+.haitu-library-hall .hl-spine.is-modern .hl-spine-title { background: transparent; color: #fff; text-shadow: 0 0 8px rgba(160, 120, 255, .9); }
+.haitu-library-hall .hl-spine-ribbon {
+	position: absolute;
+	left: 50%;
+	bottom: -14px;
+	width: 8px;
+	height: 22px;
+	margin-left: -4px;
+	background: #e8435a;
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+.haitu-library-hall .hl-decor { flex: none; height: 62%; margin-left: 18px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)); }
+.haitu-library-hall .hl-decor.is-lamp { animation: hl-flicker 4s ease-in-out infinite; }
+.haitu-library-hall .hl-decor.is-plant { transform-origin: 50% 100%; animation: hl-sway 6s ease-in-out infinite; }
+@keyframes hl-flicker { 0%, 100% { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)) brightness(1); } 45% { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)) brightness(1.15); } 50% { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)) brightness(.95); } }
+@keyframes hl-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+
+/* --- 详情 --- */
+.haitu-library-hall .hl-detail {
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	border-radius: 18px;
+	background: linear-gradient(170deg, rgba(60, 34, 80, .92), rgba(24, 12, 34, .96));
+	border: 1px solid rgba(255, 210, 140, .28);
+	box-shadow: 0 20px 40px rgba(0, 0, 0, .45);
+	animation: hl-in .25s ease-out;
+}
+@keyframes hl-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.haitu-library-hall .hl-detail-head { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; }
+.haitu-library-hall .hl-detail-title { font-family: "HK Kuaile", "Microsoft YaHei", sans-serif; font-size: 22px; line-height: 1.25; color: #fff3da; }
+.haitu-library-hall .hl-detail-author { margin-top: 4px; font-size: 12px; color: #d9b98a; }
+.haitu-library-hall .hl-detail-desc { margin-top: 8px; font-size: 13px; line-height: 1.6; color: rgba(246, 234, 210, .82); }
+.haitu-library-hall .hl-detail-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.haitu-library-hall .hl-detail-stats span { padding: 2px 9px; border-radius: 999px; font-size: 12px; background: rgba(255, 255, 255, .08); color: #f2dcb4; }
+.haitu-library-hall .hl-detail-stats span.is-owned { background: #e8435a; color: #fff; }
+
+/* 封面 */
+.haitu-library-hall .hl-cover {
+	width: 128px;
+	height: 176px;
+	border-radius: 4px 8px 8px 4px;
+	overflow: hidden;
+	background:
+		linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 12%),
+		radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .12), transparent 60%),
+		var(--c);
+	box-shadow: 6px 8px 18px rgba(0, 0, 0, .55), inset -3px 0 0 rgba(255, 255, 255, .08);
+	animation: hl-cover 5s ease-in-out infinite;
+}
+@keyframes hl-cover { 0%, 100% { transform: rotate(-1deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-3px); } }
+.haitu-library-hall .hl-cover-label {
+	position: absolute;
+	left: 14px;
+	top: 12px;
+	padding: 8px 5px;
+	background: #f3e6c6;
+	border: 1px solid #8a6a3a;
+	box-shadow: inset 0 0 0 2px #f3e6c6, inset 0 0 0 3px #b8955a;
+}
+.haitu-library-hall .hl-cover-label span { display: block; writing-mode: vertical-rl; letter-spacing: .15em; font-size: 15px; font-weight: 700; color: #2b1a0a; max-height: 120px; overflow: hidden; }
+.haitu-library-hall .hl-cover-stitch { position: absolute; right: 8px; width: 14px; height: 2px; background: rgba(255, 240, 210, .75); }
+.haitu-library-hall .hl-cover-seal {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	width: 34px;
+	height: 34px;
+	display: grid;
+	place-items: center;
+	border: 2px solid #ff6a6a;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #ff8a8a;
+	transform: rotate(-8deg);
+	background: rgba(120, 0, 0, .25);
+}
+.haitu-library-hall .hl-cover.is-modern { background: linear-gradient(160deg, #6a3dff, #c03dd0 55%, #19c7d8); }
+.haitu-library-hall .hl-cover-glow { position: absolute; inset: -30%; background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .45), transparent 45%); animation: hl-glow 6s linear infinite; }
+@keyframes hl-glow { to { transform: rotate(360deg); } }
+.haitu-library-hall .hl-cover-modern-title { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-family: "HK Kuaile", sans-serif; font-size: 24px; color: #fff; text-shadow: 0 2px 8px rgba(40, 0, 80, .8); }
+.haitu-library-hall .hl-cover-modern-sub { position: absolute; left: 0; right: 0; top: 52%; text-align: center; font-size: 12px; color: #f6eaff; }
+
+/* 进度 / 按钮 */
+.haitu-library-hall .hl-progress { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #d9b98a; }
+.haitu-library-hall .hl-progress-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.haitu-library-hall .hl-progress-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffcf6a, #ff8a5a); }
+.haitu-library-hall .hl-actions { display: flex; gap: 8px; }
+.haitu-library-hall .hl-btn {
+	flex: 1;
+	padding: 10px 12px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 700;
+	background: rgba(255, 255, 255, .08) !important;
+	border: 1px solid rgba(255, 210, 140, .35) !important;
+	color: #f6ead2;
+}
+.haitu-library-hall .hl-btn:hover { background: rgba(255, 210, 140, .18) !important; }
+.haitu-library-hall .hl-btn.is-primary { background: linear-gradient(180deg, #ffd88a, #e9a443) !important; color: #2a1406; border-color: transparent !important; box-shadow: 0 6px 16px rgba(233, 164, 67, .35); }
+.haitu-library-hall .hl-btn.is-primary:hover { filter: brightness(1.08); }
+.haitu-library-hall .hl-btn.is-poor { filter: grayscale(.6); opacity: .75; }
+
+/* 目录 */
+.haitu-library-hall .hl-toc { flex: 1; min-height: 0; display: flex; flex-direction: column; border-top: 1px dashed rgba(255, 210, 140, .25); padding-top: 10px; }
+.haitu-library-hall .hl-toc-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #ffdf9a; }
+.haitu-library-hall .hl-toc-head small { font-size: 11px; font-weight: 400; color: #d9b98a; }
+.haitu-library-hall .hl-toc-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
+.haitu-library-hall .hl-toc-list::-webkit-scrollbar { width: 6px; }
+.haitu-library-hall .hl-toc-list::-webkit-scrollbar-thumb { background: rgba(255, 210, 140, .3); border-radius: 3px; }
+.haitu-library-hall .hl-toc-item {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	padding: 6px 8px;
+	border-radius: 8px;
+	text-align: left;
+	font-size: 13px;
+	background: transparent !important;
+	color: #f2e3c4;
+}
+.haitu-library-hall .hl-toc-item b { flex: none; font-family: "HK Future", sans-serif; font-size: 11px; color: #c9a15a; }
+.haitu-library-hall .hl-toc-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.haitu-library-hall .hl-toc-item:hover { background: rgba(255, 210, 140, .12) !important; }
+.haitu-library-hall .hl-toc-item.is-locked { opacity: .45; }
+.haitu-library-hall .hl-toc-item.is-locked::after { content: "🔒"; margin-left: auto; font-size: 11px; }
+.haitu-library-hall .hl-toc-empty { padding: 12px; font-size: 13px; color: #d9b98a; }
+
+@media (max-width: 1000px) {
+	.haitu-library-hall .hl-body { grid-template-columns: minmax(0, 1fr) 300px; }
+	.haitu-library-hall .hl-detail-head { grid-template-columns: 96px minmax(0, 1fr); }
+	.haitu-library-hall .hl-cover { width: 96px; height: 132px; }
+	.haitu-library-hall .hl-tabs { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.haitu-library-hall * { animation: none !important; }
+}

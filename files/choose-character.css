@@ -1,0 +1,572 @@
+.dialog.haitu-dollar-choose-dialog {
+    --haitu-choose-panel: #191c18;
+    --haitu-choose-panel-soft: #23261f;
+    --haitu-choose-walnut: #493425;
+    --haitu-choose-walnut-light: #674b34;
+    --haitu-choose-gold: #b99a5a;
+    --haitu-choose-gold-soft: #75613b;
+    --haitu-choose-mint: #a8cbb1;
+    --haitu-choose-text: #eee8da;
+    --haitu-choose-muted: #aaa99f;
+    width: min(92vw, 1160px) !important;
+    height: min(66vh, 680px) !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin-top: calc(min(66vh, 680px) / -2) !important;
+    margin-left: calc(min(92vw, 1160px) / -2) !important;
+    min-height: 260px;
+    overflow: hidden;
+    border: 2px solid var(--haitu-choose-gold);
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 9px),
+        var(--haitu-choose-panel) !important;
+    box-shadow:
+        0 20px 58px rgba(0, 0, 0, 0.68),
+        0 0 0 4px rgba(28, 23, 16, 0.82),
+        inset 0 0 0 1px rgba(255, 235, 176, 0.13) !important;
+    color: var(--haitu-choose-text);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+    animation: haitu-dollar-dialog-in 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.dialog.haitu-dollar-free-choose-dialog {
+    width: min(92vw, 1120px) !important;
+    height: min(72vh, 660px) !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin-top: calc(min(72vh, 660px) / -2) !important;
+    margin-left: calc(min(92vw, 1120px) / -2) !important;
+    max-width: none;
+    max-height: none;
+}
+
+.haitu-dollar-choose-dialog,
+.haitu-dollar-choose-dialog * {
+    box-sizing: border-box;
+    letter-spacing: 0;
+}
+
+.dialog.haitu-dollar-choose-dialog>.content-container {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 11px),
+        var(--haitu-choose-panel) !important;
+}
+
+.dialog.haitu-dollar-choose-dialog .content {
+    height: 100%;
+    padding: 0 0 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-color: var(--haitu-choose-gold-soft) transparent;
+    scrollbar-width: thin;
+}
+
+.haitu-dollar-choose-dialog .content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.haitu-dollar-choose-dialog .content::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background: var(--haitu-choose-gold-soft);
+    background-clip: padding-box;
+}
+
+.haitu-dollar-choose-dialog .content>.caption {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    min-height: 64px;
+    margin: 0 !important;
+    padding: 12px 58px;
+    border-bottom: 1px solid var(--haitu-choose-gold-soft);
+    background:
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, 0.018) 5px 6px),
+        linear-gradient(100deg, var(--haitu-choose-walnut-light), var(--haitu-choose-walnut) 55%, #34271e);
+    color: #f0deb0;
+    font-family: "FZKai-Z03", "STKaiti", "KaiTi", serif;
+    font-size: clamp(22px, 2.1vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 3px #000;
+}
+
+.haitu-dollar-choose-dialog .haitu-dollar-choose-notice {
+    display: block;
+    width: calc(100% - 32px) !important;
+    margin: 12px 16px 8px !important;
+    padding: 8px 14px;
+    border: 1px solid rgba(185, 154, 90, 0.54);
+    border-left: 3px solid var(--haitu-choose-gold);
+    border-radius: 3px;
+    background:
+        linear-gradient(115deg, rgba(91, 66, 43, 0.22), transparent 42%),
+        rgba(9, 12, 10, 0.48);
+    color: #d8c99f;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.2);
+}
+
+.haitu-dollar-rarity-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0 16px 8px;
+}
+
+.haitu-dollar-rarity-filter-button {
+    min-width: 72px;
+    padding: 3px 9px;
+    border: 1px solid rgba(185, 154, 90, 0.66);
+    border-radius: 3px;
+    background: rgba(49, 37, 26, 0.84);
+    color: #ead8a7;
+    font: 700 12px/1.2 "Microsoft YaHei", sans-serif;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.haitu-dollar-rarity-filter-button:hover,
+.haitu-dollar-rarity-filter-button:focus-visible {
+    border-color: #e6c67c;
+    background: rgba(92, 62, 38, 0.9);
+    color: #fff4d2;
+    outline: none;
+}
+
+.haitu-dollar-rarity-filter-button.active {
+    border-color: #d0b66e;
+    background: #a8cbb1;
+    color: #172219;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.haitu-dollar-rarity-filter-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.haitu-dollar-trial-section {
+    position: relative;
+    display: block;
+    inset: auto;
+    width: 100%;
+    margin-top: 2px;
+    padding: 8px 0 0;
+    transform: none;
+}
+
+.haitu-dollar-trial-line {
+    position: relative;
+    display: block;
+    inset: auto;
+    width: calc(100% - 32px);
+    height: 1px;
+    margin: 0 auto 8px;
+    background: linear-gradient(90deg, transparent, rgba(185, 154, 90, 0.85), transparent);
+    transform: none;
+}
+
+.haitu-dollar-trial-title {
+    position: relative;
+    display: block;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0 16px 4px;
+    color: #d8c99f;
+    text-align: center;
+    font: 700 13px/1.3 "Microsoft YaHei", sans-serif;
+    text-shadow: 0 1px 2px #000;
+    transform: none;
+}
+
+.haitu-dollar-trial-buttons {
+    padding-top: 6px !important;
+}
+
+.haitu-dollar-choose-dialog .buttons {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 12px 18px 18px;
+}
+
+.haitu-dollar-choose-dialog .button.character {
+    position: relative;
+    flex: 0 0 92px;
+    width: 92px !important;
+    height: 130px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    border: 1px solid #c1a267 !important;
+    border-left-width: 3px !important;
+    border-radius: 4px !important;
+    background-color: #2b2e28;
+    background-position: center top !important;
+    background-size: cover !important;
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.5),
+        inset 0 0 16px rgba(0, 0, 0, 0.16) !important;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease !important;
+}
+
+.button.character.haitu-dollar-owned-character,
+.button.character.haitu-dollar-unowned-character,
+.button.character.haitu-dollar-standard-character {
+    position: relative;
+}
+
+.haitu-dollar-choose-dialog .button.character:hover,
+.haitu-dollar-choose-dialog .button.character.selectable:hover {
+    border-color: #eed38d !important;
+    transform: translateY(-3px) !important;
+    box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(238, 211, 141, 0.34),
+        inset 0 0 18px rgba(255, 235, 176, 0.08) !important;
+}
+
+.haitu-dollar-choose-dialog .button.character.selected {
+    border-color: #d7c47e !important;
+    background-color: var(--haitu-choose-mint) !important;
+    box-shadow:
+        0 0 0 2px var(--haitu-choose-mint),
+        0 0 16px rgba(168, 203, 177, 0.72),
+        inset 0 0 18px rgba(255, 255, 255, 0.12) !important;
+}
+
+.haitu-dollar-choose-dialog .button.character>.name {
+    top: 8px !important;
+    left: 7px !important;
+    z-index: 2;
+    color: #fff4d8 !important;
+    font-family: "FZKai-Z03", "STKaiti", "KaiTi", serif;
+    font-size: 17px !important;
+    line-height: 1.05 !important;
+    text-shadow: 0 1px 3px #000, 0 0 5px #000 !important;
+}
+
+.haitu-dollar-character-source {
+    position: absolute;
+    right: 4px;
+    bottom: 5px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    padding: 2px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3px;
+    background: rgba(20, 24, 20, 0.88);
+    color: #eee8da;
+    font: 700 10px/1.2 "Microsoft YaHei", sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.haitu-dollar-character-stars {
+    position: absolute;
+    top: 24px;
+    right: 3px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 12px;
+    padding: 2px 0;
+    border-radius: 3px;
+    background: rgba(18, 21, 17, 0.56);
+    pointer-events: none;
+}
+
+.haitu-dollar-character-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 9px;
+    color: rgba(199, 186, 153, 0.34);
+    font-size: 8px;
+    line-height: 1;
+    text-shadow: none;
+}
+
+.haitu-dollar-character-star.active {
+    color: #f3d88d;
+    text-shadow: 0 0 3px rgba(255, 227, 141, 0.45);
+}
+
+.haitu-dollar-owned-character .haitu-dollar-character-source {
+    border-color: #d0b66e;
+    background: #a8cbb1;
+    color: #172219;
+    text-shadow: none;
+}
+
+.haitu-dollar-standard-character .haitu-dollar-character-source {
+    border-color: rgba(185, 154, 90, 0.7);
+    background: rgba(73, 52, 37, 0.92);
+    color: #f1dfb5;
+}
+
+.haitu-dollar-unowned-character .haitu-dollar-character-source {
+    border-color: rgba(223, 111, 96, 0.72);
+    background: rgba(82, 30, 26, 0.9);
+    color: #ffe0dc;
+}
+
+.haitu-dollar-character-rarity {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    z-index: 4;
+    margin-left: 0;
+    padding: 0 6px;
+    font-size: 10px;
+    line-height: 1.2;
+    pointer-events: none;
+}
+
+@keyframes haitu-dollar-dialog-in {
+    from {
+        opacity: 0;
+        filter: brightness(0.8);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+@media (max-width: 720px) {
+    .dialog.haitu-dollar-choose-dialog {
+        width: calc(100vw - 16px) !important;
+        height: min(85vh, 680px) !important;
+        margin-top: calc(min(85vh, 680px) / -2) !important;
+        margin-left: calc((100vw - 16px) / -2) !important;
+        min-height: 230px;
+    }
+
+    .dialog.haitu-dollar-free-choose-dialog {
+        height: min(74vh, 600px) !important;
+        margin-top: calc(min(74vh, 600px) / -2) !important;
+    }
+
+    .haitu-dollar-choose-dialog .content>.caption {
+        min-height: 48px;
+        padding: 8px 44px;
+        font-size: 21px;
+    }
+
+    .haitu-dollar-choose-dialog .haitu-dollar-choose-notice {
+        width: calc(100% - 16px) !important;
+        margin: 6px 8px 4px !important;
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    .haitu-dollar-rarity-filter {
+        gap: 6px;
+        padding: 0 8px 6px;
+    }
+
+    .haitu-dollar-rarity-filter-button {
+        min-width: 62px;
+        padding: 2px 7px;
+        font-size: 11px;
+    }
+
+    .haitu-dollar-trial-line {
+        width: calc(100% - 16px);
+        margin-bottom: 6px;
+    }
+
+    .haitu-dollar-trial-title {
+        padding: 0 8px 3px;
+        font-size: 11px;
+    }
+
+    .haitu-dollar-choose-dialog .buttons {
+        gap: 8px;
+        padding: 8px 8px 12px;
+    }
+
+    .haitu-dollar-choose-dialog .button.character {
+        flex-basis: 74px;
+        width: 74px !important;
+        height: 108px !important;
+    }
+
+    .haitu-dollar-choose-dialog .button.character>.name {
+        font-size: 14px !important;
+    }
+
+    .haitu-dollar-character-stars {
+        top: 22px;
+        right: 2px;
+        width: 10px;
+        padding: 1px 0;
+    }
+
+    .haitu-dollar-character-star {
+        height: 8px;
+        font-size: 7px;
+    }
+
+    .haitu-dollar-character-rarity {
+        left: 3px;
+        bottom: 3px;
+        padding: 0 5px;
+        font-size: 9px;
+    }
+}
+
+@media (max-height: 560px) {
+    .dialog.haitu-dollar-choose-dialog {
+        height: calc(94vh - 20px) !important;
+        margin-top: calc((94vh - 20px) / -2) !important;
+        min-height: 210px;
+    }
+
+    .dialog.haitu-dollar-free-choose-dialog {
+        height: calc(84vh - 20px) !important;
+        margin-top: calc((84vh - 20px) / -2) !important;
+    }
+
+    .haitu-dollar-choose-dialog .content>.caption {
+        min-height: 42px;
+        padding-block: 6px;
+        font-size: 19px;
+    }
+
+    .haitu-dollar-choose-dialog .haitu-dollar-choose-notice {
+        display: none;
+    }
+
+    .haitu-dollar-choose-dialog .buttons {
+        gap: 7px;
+        padding: 7px;
+    }
+
+    .haitu-dollar-choose-dialog .button.character {
+        flex-basis: 70px;
+        width: 70px !important;
+        height: 98px !important;
+    }
+}
+
+/*
+ * 选将框按“整个窗口”居中，而不是按 #arena 居中。
+ * 联机/房间界面右侧常驻一块约 360px 的面板，#arena 变窄之后
+ * left:50% 只在剩下的区域里居中，整个选将框就相对窗口偏左。
+ * 这里改用 position:fixed：fixed 的包含块是视口（或缩放后的 body），
+ * 50% + translate(-50%,-50%) 与 #arena 的宽度、右侧有没有面板都无关。
+ * 同时兼容十周年UI / 其他 UI 扩展自己创建的选将对话框。
+ *
+ * 注意：:has() 要单独成条。Chromium 91–104 不支持 :has()，
+ * 如果和上面的选择器写在同一个逗号列表里，整条规则会被浏览器丢弃。
+ */
+.dialog.haitu-dollar-choose-dialog,
+.dialog.haitu-dollar-free-choose-dialog,
+#window #arena.choose-character > .dialog.decade-choose-character {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+#window #arena.choose-character > .dialog:has(.buttons .button.character) {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+/*
+ * 其他 UI 扩展可能用更高优先级把选将框撑到整个 #arena 宽（甚至 1560px），
+ * 居中后就会压到右侧面板上。这里把美元杀自己的选将框宽度钉回设计值。
+ */
+#window #arena.choose-character > .dialog.haitu-dollar-choose-dialog {
+    width: min(92vw, 1160px) !important;
+}
+
+@media (max-width: 720px) {
+
+    .dialog.haitu-dollar-choose-dialog,
+    .dialog.haitu-dollar-free-choose-dialog,
+    #window #arena.choose-character > .dialog.decade-choose-character {
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        transform: translate(-50%, -50%) !important;
+    }
+}
+
+@media (max-height: 560px) {
+
+    .dialog.haitu-dollar-choose-dialog,
+    .dialog.haitu-dollar-free-choose-dialog,
+    #window #arena.choose-character > .dialog.decade-choose-character {
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        transform: translate(-50%, -50%) !important;
+    }
+}
+
+/*
+ * 选将框拖动：标题栏 / 外框可拖，武将卡与内容区不触发。
+ * touch-action 只加在可拖区域，避免影响内容列表滚动。
+ */
+.dialog.haitu-dollar-choose-dialog > .content > .caption,
+.dialog.haitu-dollar-free-choose-dialog > .content > .caption,
+.dialog.haitu-dollar-choose-dialog > .content-container,
+.dialog.haitu-dollar-free-choose-dialog > .content-container,
+#window #arena.choose-character > .dialog.decade-choose-character > .dcc-title {
+    cursor: move;
+    touch-action: none;
+}
+
+.dialog.haitu-dollar-choose-dialog > .content-container > .content,
+.dialog.haitu-dollar-free-choose-dialog > .content-container > .content {
+    cursor: auto;
+}
+
+.dialog.haitu-dollar-dialog-dragging {
+    transition: none !important;
+}
+
+.dialog.haitu-dollar-dialog-dragging,
+.dialog.haitu-dollar-dialog-dragging * {
+    cursor: grabbing !important;
+    user-select: none !important;
+}
